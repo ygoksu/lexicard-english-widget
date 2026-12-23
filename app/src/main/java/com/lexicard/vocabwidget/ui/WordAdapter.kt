@@ -84,18 +84,18 @@ class WordAdapter(
             // Highlight active status button
             if (status == WordStatus.LEARNING) {
                 btnMarkLearning.setBackgroundResource(R.drawable.bg_btn_learning)
-                btnMarkLearning.text = "🔄 Öğreniliyor"
+                btnMarkLearning.text = "Öğreniliyor"
             } else {
                 btnMarkLearning.setBackgroundResource(R.drawable.bg_chip_unselected)
-                btnMarkLearning.text = "🔄 Öğreniyorum"
+                btnMarkLearning.text = "Öğreniyorum"
             }
 
             if (status == WordStatus.KNOWN) {
                 btnMarkKnown.setBackgroundResource(R.drawable.bg_btn_known)
-                btnMarkKnown.text = "✓ Öğrenildi"
+                btnMarkKnown.text = "Öğrenildi"
             } else {
                 btnMarkKnown.setBackgroundResource(R.drawable.bg_chip_unselected)
-                btnMarkKnown.text = "✓ Biliyorum"
+                btnMarkKnown.text = "Biliyorum"
             }
 
             btnSpeak.setOnClickListener { onSpeakClick(word) }

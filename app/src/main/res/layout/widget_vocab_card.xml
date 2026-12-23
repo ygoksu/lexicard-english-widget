@@ -7,7 +7,7 @@
     android:orientation="vertical"
     android:padding="14dp">
 
-    <!-- Top Header Row: Level Badge, Part of Speech, Filter Chip, Streak & Action Icons -->
+    <!-- Top Header Row: Level Badge, Part of Speech, Filter Chip & SF Action Icons -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -57,8 +57,8 @@
 
         <ImageView
             android:id="@+id/btn_widget_speak"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
             android:layout_marginEnd="5dp"
             android:background="@drawable/bg_widget_icon_btn"
             android:contentDescription="Sesli Dinle"
@@ -67,15 +67,15 @@
 
         <ImageView
             android:id="@+id/btn_widget_open_app"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
             android:background="@drawable/bg_widget_icon_btn"
             android:contentDescription="Uygulamayı Aç"
-            android:padding="7dp"
+            android:padding="6dp"
             android:src="@drawable/ic_open_app" />
     </LinearLayout>
 
-    <!-- Center Flashcard Body (Clickable to flip/reveal Turkish translation) -->
+    <!-- Center Flashcard Body (3x4 Medium Size) -->
     <LinearLayout
         android:id="@+id/layout_widget_card_body"
         android:layout_width="match_parent"
@@ -86,7 +86,6 @@
         android:gravity="center_vertical"
         android:orientation="vertical">
 
-        <!-- Word + IPA + Progress -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -122,12 +121,11 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="2dp"
-                android:text="✓ 0/80"
+                android:text="0 / 80"
                 android:textColor="#94A3B8"
                 android:textSize="11sp" />
         </LinearLayout>
 
-        <!-- Example Sentence with Highlighted Target Word -->
         <TextView
             android:id="@+id/tv_widget_example"
             android:layout_width="match_parent"
@@ -141,11 +139,10 @@
             android:paddingTop="7dp"
             android:paddingRight="10dp"
             android:paddingBottom="7dp"
-            android:text="Children are often far more resilient than adults expect during difficult times."
+            android:text="“Children are often far more resilient than adults expect during difficult times.”"
             android:textColor="#E2E8F0"
             android:textSize="13sp" />
 
-        <!-- Flashcard Reveal Area: Prompt when hidden, Meaning + Sentence Translation when revealed -->
         <LinearLayout
             android:id="@+id/layout_widget_reveal_box"
             android:layout_width="match_parent"
@@ -158,17 +155,30 @@
             android:paddingRight="10dp"
             android:paddingBottom="6dp">
 
-            <TextView
-                android:id="@+id/tv_widget_reveal_prompt"
+            <LinearLayout
+                android:id="@+id/layout_widget_reveal_prompt"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:ellipsize="end"
                 android:gravity="center"
-                android:maxLines="1"
-                android:text="👆 Türkçe anlamı ve çeviriyi görmek için dokun"
-                android:textColor="#A5B4FC"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_sf_eye" />
+
+                <TextView
+                    android:id="@+id/tv_widget_reveal_prompt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="Türkçe anlamı ve çeviriyi görmek için dokun"
+                    android:textColor="#A5B4FC"
+                    android:textSize="12sp" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/tv_widget_meaning_tr"
@@ -196,14 +206,14 @@
         </LinearLayout>
     </LinearLayout>
 
-    <!-- Bottom Two Buttons: Öğreniyorum & Biliyorum -->
+    <!-- Bottom Two Buttons with SF Symbols Icons -->
     <LinearLayout
         android:id="@+id/layout_widget_actions"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal">
 
-        <TextView
+        <LinearLayout
             android:id="@+id/btn_widget_learning"
             android:layout_width="0dp"
             android:layout_height="38dp"
@@ -211,12 +221,31 @@
             android:layout_weight="1"
             android:background="@drawable/bg_btn_learning"
             android:gravity="center"
-            android:text="🔄 Öğreniyorum"
-            android:textColor="#FDE68A"
-            android:textSize="13sp"
-            android:textStyle="bold" />
+            android:orientation="horizontal"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp">
 
-        <TextView
+            <ImageView
+                android:id="@+id/iv_btn_learning_icon"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_sf_learning" />
+
+            <TextView
+                android:id="@+id/tv_btn_learning_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="7dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Öğreniyorum"
+                android:textColor="#FDE68A"
+                android:textSize="12.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/btn_widget_known"
             android:layout_width="0dp"
             android:layout_height="38dp"
@@ -224,10 +253,29 @@
             android:layout_weight="1"
             android:background="@drawable/bg_btn_known"
             android:gravity="center"
-            android:text="✓ Biliyorum"
-            android:textColor="#A7F3D0"
-            android:textSize="13sp"
-            android:textStyle="bold" />
+            android:orientation="horizontal"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp">
+
+            <ImageView
+                android:id="@+id/iv_btn_known_icon"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_sf_known" />
+
+            <TextView
+                android:id="@+id/tv_btn_known_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="7dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Biliyorum"
+                android:textColor="#A7F3D0"
+                android:textSize="12.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
     </LinearLayout>
 
 </LinearLayout>

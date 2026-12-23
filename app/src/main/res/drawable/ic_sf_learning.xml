@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="18dp"
+    android:height="18dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- iOS SF Symbols style: arrow.triangle.2.circlepath (crisp rounded strokes) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M20,11A8.1,8.1 0,0 0,4.5 9M4,5v4h4"
+        android:strokeWidth="2.0"
+        android:strokeColor="#FBBF24"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M4,13a8.1,8.1 0,0 0,15.5 2m0.5,4v-4h-4"
+        android:strokeWidth="2.0"
+        android:strokeColor="#FBBF24"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

@@ -3,34 +3,36 @@
 [![Android](https://img.shields.io/badge/Android-8.0%2B%20(API%2026%2B)-3DDC84?logo=android&logoColor=white)](https://github.com/ygoksu/lexicard-english-widget/releases/latest)
 [![Kotlin](https://img.shields.io/badge/Kotlin-1.9-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Seviye](https://img.shields.io/badge/Seviye-B2%20%26%20C1%20(80%2B%20Kart)-6366F1)](https://github.com/ygoksu/lexicard-english-widget)
-[![APK İndir](https://img.shields.io/badge/APK%20İndir-v1.0.0-10B981?logo=android)](https://github.com/ygoksu/lexicard-english-widget/raw/main/releases/LexiCard-B2-C1-Widget.apk)
+[![APK İndir](https://img.shields.io/badge/APK%20İndir-v1.1.0-10B981?logo=android)](https://github.com/ygoksu/lexicard-english-widget/raw/main/releases/LexiCard-B2-C1-Widget.apk)
 
-**LexiCard**, Android telefonunun ana ekranına yerleştirebileceğin, **B2 ve C1 seviye** İngilizce kelimeleri gerçek örnek cümleler, sesli telaffuz (TTS) ve akıllı aralıklı tekrar (*Spaced Repetition*) mantığıyla öğreten yerel (native) bir Android uygulaması ve **Ana Ekran Flashcard Widget'ıdır**.
+**LexiCard**, Android telefonunun ana ekranına yerleştirebileceğin, **B2 ve C1 seviye** İngilizce kelimeleri gerçek örnek cümleler, sesli telaffuz (TTS) ve akıllı aralıklı tekrar (*Spaced Repetition*) mantığıyla öğreten yerel (native) bir Android uygulaması ve **Responsive Ana Ekran Flashcard Widget'ıdır**.
 
 ---
 
 ## 📲 Doğrudan İndir ve Kur (APK)
 
-Android telefonundan aşağıdaki bağlantıya dokunarak kurulum dosyasını tek tıkla doğrudan indirebilirsin:
+Android telefonundan aşağıdaki bağlantıya dokunarak kurulum dosyasını tek tıkla doğrudan indirebilirsin *(önceki sürüm kuruluyorsa verilerini kaybetmeden üzerine günceller)*:
 
-👉 **[📥 LexiCard-B2-C1-Widget.apk İndir (v1.0.0 — 4.5 MB)](https://github.com/ygoksu/lexicard-english-widget/raw/main/releases/LexiCard-B2-C1-Widget.apk)**  
-*(Alternatif olarak [`releases/`](https://github.com/ygoksu/lexicard-english-widget/tree/main/releases) klasöründen veya [Releases](https://github.com/ygoksu/lexicard-english-widget/releases/tag/v1.0.0) sayfasından da indirebilirsin.)*
+👉 **[📥 LexiCard-B2-C1-Widget.apk İndir (v1.1.0 — 4.5 MB)](https://github.com/ygoksu/lexicard-english-widget/raw/main/releases/LexiCard-B2-C1-Widget.apk)**  
+*(Alternatif olarak [`releases/`](https://github.com/ygoksu/lexicard-english-widget/tree/main/releases) klasöründen veya [Releases](https://github.com/ygoksu/lexicard-english-widget/releases/latest) sayfasından da indirebilirsin.)*
 
-### Kurulum Adımları
-1. Yukarıdaki bağlantıdan `.apk` dosyasını Android telefonuna indir ve dosyaya dokunarak yükle *(tarayıcın sorarsa "Bilinmeyen uygulamaları yüklemeye izin ver" seçeneğini onayla)*.
-2. **LexiCard** uygulamasını aç ve üstteki **"📌 Widget'ı Ana Ekrana Ekle"** butonuna dokun.
-3. Veya telefonunun ana ekranında boş bir alana basılı tut ➔ **Widget'lar** ➔ **LexiCard** widget'ını seçip ana ekranına sürükle *(boyutunu dilediğin gibi büyütebilirsin)*.
+### Kurulum ve Boyutlandırma Adımları
+1. Yukarıdaki bağlantıdan `.apk` dosyasını Android telefonuna indir ve dosyaya dokunarak yükle.
+2. **LexiCard** uygulamasını aç ve üstteki **"📌 Widget'ı Ana Ekrana Ekle"** butonuna dokun *(varsayılan olarak kompakt **2x4** boyutunda yerleşir)*.
+3. Widget'ın üzerine basılı tutarak kenar tutamaçlarından **2x4 (kompakt)**, **3x4 (orta)** veya **4x4 (geniş)** boyutlarına serbestçe büyütüp küçültebilirsin; tasarım her boyuta anında otomatik uyum sağlar.
 
 ---
 
 ## ✨ Öne Çıkan Özellikler
 
+- 📐 **Tam Responsive Tasarım & iOS (SF Symbols) İkonografi:**
+  - Varsayılan **2x4** kompakt boyuttan **3x4** ve **4x4** geniş boyutlara kadar her ızgara ölçüsüne özel dinamik yerleşim (`SizeF` anlık boyut geçişi) ve iPhone (SF Symbols) tarzı ince çizgili vektör ikonlar.
 - 🃏 **Flashcard Mantığıyla Ana Ekran Widget'ı:**
   - Kartın ön yüzünde İngilizce kelime, **IPA fonetik okunuşu** (`/rɪˈzɪliənt/`), kelime türü (`Sıfat`, `Fiil`, `İsim`) ve kelimenin **altın sarısıyla vurgulandığı** doğal bir örnek cümle yer alır.
   - Karta dokunduğunda kelimenin **Türkçe anlamı** ve örnek cümlenin **Türkçe çevirisi** anında açılır.
-- 🧠 **Akıllı Aralıklı Tekrar (`🔄 Öğreniyorum` & `✓ Biliyorum`):**
-  - **🔄 Öğreniyorum:** Kelimeyi yüksek öncelikli tekrar havuzuna alır. Algoritma yeni kelimelerle birlikte *Öğreniyorum* havuzundaki kelimeleri **%65 ağırlıkla** sık sık tekrar karşına çıkarır.
-  - **✓ Biliyorum:** Kelimeyi öğrenilenler listesine ayırır ve ana ekran widget döngüsünden çıkarır (istediğin zaman uygulama içinden tekrar havuza alabilirsin).
+- 🧠 **Akıllı Aralıklı Tekrar (`Öğreniyorum` & `Biliyorum`):**
+  - **Öğreniyorum:** Kelimeyi yüksek öncelikli tekrar havuzuna alır. Algoritma yeni kelimelerle birlikte *Öğreniyorum* havuzundaki kelimeleri **%65 ağırlıkla** sık sık tekrar karşına çıkarır.
+  - **Biliyorum:** Kelimeyi öğrenilenler listesine ayırır ve ana ekran widget döngüsünden çıkarır (istediğin zaman uygulama içinden tekrar havuza alabilirsin).
 - 🔊 **Uygulamayı Açmadan Sesli Telaffuz (TTS):**
   - Widget sağ üstündeki hoparlör butonuna bastığında, arka planda Android TTS motoru çalışır; uygulamayı açmaya gerek kalmadan önce kelimeyi, ardından örnek cümleyi seslendirir.
 - 🎯 **Ana Ekranla Senkronize Seviye Filtresi:**
@@ -68,9 +70,12 @@ LexiCard/
 │   │   │   ├── widget/VocabWidgetProvider.kt # Android AppWidgetProvider (RemoteViews)
 │   │   │   └── ui/                         # MainActivity & RecyclerView kelime listesi arayüzü
 │   │   └── res/
-│   │       ├── layout/widget_vocab_card.xml # Ana ekran widget tasarımı
+│   │       ├── drawable/ic_sf_*.xml        # iPhone (SF Symbols) tarzı ince çizgili vektör ikonlar
+│   │       ├── layout/widget_vocab_compact.xml  # 2x4 kompakt responsive ana ekran widget yerleşimi
+│   │       ├── layout/widget_vocab_card.xml     # 3x4 orta boy responsive ana ekran widget yerleşimi
+│   │       ├── layout/widget_vocab_expanded.xml # 4x4+ geniş boy responsive ana ekran widget yerleşimi
 │   │       ├── layout/activity_main.xml    # Uygulama kontrol paneli tasarımı
-│   │       └── xml/vocab_widget_info.xml   # Widget boyutlandırma (4x3, esnek resize) ayarları
+│   │       └── xml/vocab_widget_info.xml   # 2x4 varsayılan boyut ve serbest yatay/dikey boyutlandırma ayarları
 │   └── src/test/java/com/lexicard/vocabwidget/
 │       └── VocabEngineTest.kt              # Veri seti ve akıllı tekrar algoritması birim testleri
 └── build.gradle.kts
