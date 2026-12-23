@@ -3,7 +3,7 @@
 [![Android](https://img.shields.io/badge/Android-8.0%2B%20(API%2026%2B)-3DDC84?logo=android&logoColor=white)](https://github.com/ygoksu/lexicard-english-widget/raw/main/releases/LexiCard-B2-C1-Widget.apk)
 [![Kotlin](https://img.shields.io/badge/Kotlin-1.9-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Seviye](https://img.shields.io/badge/Seviye-B2%20%26%20C1%20(200%2B%20Kart%20%2B%20Haftalık)-6366F1)](https://github.com/ygoksu/lexicard-english-widget)
-[![APK İndir](https://img.shields.io/badge/APK%20İndir-v1.3.2-10B981?logo=android)](https://github.com/ygoksu/lexicard-english-widget/raw/main/releases/LexiCard-B2-C1-Widget.apk)
+[![APK İndir](https://img.shields.io/badge/APK%20İndir-v1.4.0-10B981?logo=android)](https://github.com/ygoksu/lexicard-english-widget/raw/main/releases/LexiCard-B2-C1-Widget.apk)
 
 **LexiCard**, Android telefonunun ana ekranına yerleştirebileceğin, **200+ seçkin B2 & C1** başlangıç kelimesine ek olarak **her hafta otomatik güncellenen yeni kelimelerle** sürekli zenginleşen yerel (native) bir Android uygulaması ve **Responsive Ana Ekran Flashcard Widget'ıdır**.
 
@@ -11,17 +11,17 @@
 
 ## 📲 Doğrudan İndir ve Kur (APK)
 
-**[LexiCard 1.3.2 APK’sını indir](https://github.com/ygoksu/lexicard-english-widget/raw/main/releases/LexiCard-B2-C1-Widget.apk)**
+**[LexiCard 1.4.0 APK’sını indir](https://github.com/ygoksu/lexicard-english-widget/raw/main/releases/LexiCard-B2-C1-Widget.apk)**
 
-Uygulama ve widget listesinde artık **LexiCard** adı görünür. 1.3.0 veya 1.3.1 kuruluysa uygulamayı silmeden **Güncelle** seçeneğini kullan. 1.2.0 farklı bir paket kimliğine sahiptir ve o sürümdeki ilerleme otomatik aktarılmaz.
+**LexiCard 1.4** ayrı bir uygulama olarak kurulur. 1.3.2 ve daha eski sürümlerdeki ilerleme ve özel kartlar otomatik aktarılmaz. Eski verilerini korumak için eski uygulamayı silme. Ana ekrana eklerken widget listesinden **LexiCard 1.4** seç.
 
 Kart kendisine ayrılan yüksekliği kullanır. Seviye filtresini değiştirmek için sol üstteki B2 veya C1 rozetine dokun.
 
 [Geliştirme ve test notları](AGENTS.md)
 
-### Kaynak kodunda 1.4.0 · Hızlı kelime ekleme
+### 1.4.0 · Hızlı kelime ekleme
 
-Bu özellik henüz yukarıdaki 1.3.2 APK’sında yok. Widget’ın ön yüzünde **+ Kelime ekle** düğmesine dokun, İngilizce bir kelime yaz ve klavyeden onayla. Uygulamadaki ekleme düğmesi de aynı pencereyi açar. Elle ekleme seçeneği korunur.
+Widget’ın ön yüzünde **+ Kelime ekle** düğmesine dokun, İngilizce bir kelime yaz ve klavyeden onayla. Uygulamadaki ekleme düğmesi de aynı pencereyi açar. Elle ekleme seçeneği korunur.
 
 - Kelime kayıtlıysa aynı kart tekrar kullanılır. “Biliyorum” olarak işaretlenmiş kartlar da “Öğreniyorum” listesine döner. Widget yeni kartı hemen gösterir. Etkin filtre kartı dışlıyorsa iki seviye birlikte açılır.
 - Örnek olarak `shed` için çevrimdışı bir kart var. “Most trees **shed** their leaves in autumn.” cümlesinde “dökmek” anlamını kullanır.
@@ -31,7 +31,7 @@ Bu özellik henüz yukarıdaki 1.3.2 APK’sında yok. Widget’ın ön yüzünd
 
 ### Kurulum ve Boyutlandırma Adımları
 1. Yukarıdaki bağlantıdan `.apk` dosyasını Android telefonuna indir ve dosyaya dokunarak yükle.
-2. **LexiCard** uygulamasını aç ve üstteki **"📌 Widget'ı Ana Ekrana Ekle"** butonuna dokun *(varsayılan olarak kompakt **2x4** boyutunda yerleşir)*.
+2. **LexiCard 1.4** uygulamasını aç ve üstteki **"📌 Widget'ı Ana Ekrana Ekle"** butonuna dokun *(varsayılan olarak kompakt **2x4** boyutunda yerleşir)*.
 3. Widget'ın üzerine basılı tutarak kenar tutamaçlarından **2x4 (kompakt)**, **3x4 (orta)** veya **4x4 (geniş)** boyutlarına serbestçe büyütüp küçültebilirsin; tasarım her boyuta anında otomatik uyum sağlar.
 
 ---

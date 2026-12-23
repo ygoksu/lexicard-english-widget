@@ -1,14 +1,14 @@
 # LexiCard Android handoff
 
-## Source-only 1.4.0 (versionCode 7)
+## Release 1.4.0 (versionCode 7)
 
-The owner requested source only. The GitHub download remains 1.3.2. Do not overwrite it with a differently signed APK. The earlier signing key was unavailable in the new build environment.
+1.4.0 is distributed as LexiCard 1.4, a separate installation because the 1.3.2 signing key was unavailable. Data from earlier packages stays in those apps. Do not recommend uninstalling them to migrate progress.
 
 QuickAddActivity is a non-exported dialog launched by an immutable activity PendingIntent and the in-app add button. Keep the manual form accessible. All three widget XML variants split the reveal row and restore its full width when showing a translation. QuickLookup uses a local shed card, then Free Dictionary API with the existing translation helper, or direct Tatoeba translations when the dictionary has no suitable example. Store attribution in VocabWord.source. No generated placeholder sentences for quick add. VocabRepository.learnNow reuses existing IDs, sets LEARNING, selects the word and clears the reveal state. A conflicting filter switches to ALL.
 
 Device checks still needed: try shed offline, an unseen word online, re-adding a known card, cancel during lookup, flipping the translation and narrow widget widths. Unit tests use fixtures and do not exercise Android launcher rendering.
 
-## Previous release
+## Layout history
 
 The owner wants a full-height home screen card with tight spacing between the word, example, translation and actions. Keep the dark palette, highlighted word, IPA, speech and app shortcuts. The visible badge shows the current word's level. Tapping it cycles the filter. Do not restore the separate B2+C1 pill. The in-app filter remains available.
 
@@ -18,18 +18,18 @@ This snapshot builds on GitHub commit 8f6c402. The previous 1.3.0 preview center
 
 - app/src/main/java/com/lexicard/vocabwidget/widget/VocabWidgetProvider.kt builds RemoteViews. Android 12+ uses a size map with compact, medium (220×255 dp) and expanded (240×315 dp) layouts. Older devices use height thresholds. Update both paths together.
 - app/src/main/res/layout/widget_vocab_{compact,card,expanded}.xml share view IDs. The expanded layout increases typography and button size. Compact shares vertical space with the reveal and action rows.
-- The published APK has versionCode 6 and versionName 1.3.2. Local debug builds append .debug to the application ID and -debug to the version. The manifest uses the LexiCard app label for both launcher and widget picker.
+- The published APK has versionCode 7 and versionName 1.4.0. Local debug builds append .debug to the application ID and -debug to the version. The manifest uses the LexiCard 1.4 app label for both launcher and widget picker.
 - Vocabulary data, scheduling, TTS and weekly sync are unchanged.
 
 ## Distribution and signing
 
-- Publish a single release build at releases/LexiCard-B2-C1-Widget.apk. Update README.md and this handoff together. Keep the visible name LexiCard.
-- Preserve applicationId com.lexicard.vocabwidget.preview and the widget receiver class. The internal suffix allows in-place updates from 1.3.0 and 1.3.1. The older 1.2.0 package has a different ID and key and cannot be upgraded by this APK. Its data is separate.
-- 1.3.2 uses the release build type with debugging disabled. To keep update compatibility it was signed locally with the same development key as 1.3.1. The key is environment-specific. A newly generated debug keystore cannot sign compatible updates. Never commit key files or credentials. Before broader distribution, arrange durable signing and plan migration if changing keys.
-- Check the APK with apksigner verify --print-certs. Expected certificate SHA-256 is 63f620ab79339e742d9d5701fa7096eb4e7f4904ea8d57d006d645f09b5756e3. Increase versionCode on each update. Verify that the GitHub download matches the signed artifact.
+- Publish one release APK at releases/LexiCard-B2-C1-Widget.apk. Keep the README and handoff current.
+- Keep applicationId com.lexicard.vocabwidget.mobile, the widget receiver class and signing certificate stable. Increase versionCode for the next release. The old 1.3.x applicationId ended in .preview.
+- The dedicated signing key is private and outside this repository. Never commit signing credentials. Check for the existing key in the original private project workspace before building updates. Do not silently replace a missing key. Back it up securely before retiring that environment.
+- Check apksigner verify --print-certs against certificate SHA-256 139461d1199a6125a9723a1020df81b1fa99766bad04cc563e77c923cd2f2269. Verify that the GitHub download matches the signed artifact.
 
 ## Verification and next steps
 
-Run `./gradlew testReleaseUnitTest assembleRelease` with Android SDK 35 and JDK 17 or compatible. The APK is generated at app/build/outputs/apk/release/ (unsigned unless keystore.properties configures signing). All three vocabulary unit tests passed for 1.3.2. They do not test widget rendering.
+Run `./gradlew testReleaseUnitTest assembleRelease` with Android SDK 35 and JDK 17 or compatible. The APK is generated at app/build/outputs/apk/release/ (unsigned unless keystore.properties configures signing). The nine unit tests do not test widget rendering.
 
-Next, verify 1.3.2 on a phone at the same grid size as the prior preview. Check all three sizes, long words and translations, large system fonts, reveal/hide, filter, speech, both action buttons and the completed deck state. Confirm the background fills the allocated height and buttons stay visible. Ask for a screenshot if spacing still needs adjustment. Keep release notes and these instructions current.
+Next, verify 1.4.0 on a phone at the same grid size as the prior preview. Check all three sizes, long words and translations, large system fonts, reveal/hide, filter, speech, both action buttons and the completed deck state. Confirm the background fills the allocated height and buttons stay visible. Ask for a screenshot if spacing still needs adjustment. Keep release notes and these instructions current.
