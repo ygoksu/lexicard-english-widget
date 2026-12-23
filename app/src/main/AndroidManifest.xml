@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Required on Android 11+ (API 30+) so TextToSpeech can bind to system TTS engines -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_launcher_app"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/ic_launcher_app"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.LexiCard">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="stateHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <receiver
+            android:name=".widget.VocabWidgetProvider"
+            android:exported="true"
+            android:label="LexiCard B2-C1 İngilizce">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.lexicard.vocabwidget.ACTION_TOGGLE_REVEAL" />
+                <action android:name="com.lexicard.vocabwidget.ACTION_MARK_LEARNING" />
+                <action android:name="com.lexicard.vocabwidget.ACTION_MARK_KNOWN" />
+                <action android:name="com.lexicard.vocabwidget.ACTION_SPEAK" />
+                <action android:name="com.lexicard.vocabwidget.ACTION_CYCLE_LEVEL" />
+                <action android:name="com.lexicard.vocabwidget.ACTION_RESET_CURRENT_LEVEL" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/vocab_widget_info" />
+        </receiver>
+
+    </application>
+
+</manifest>
