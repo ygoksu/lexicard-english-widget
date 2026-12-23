@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "^(Edit|Write|apply_patch)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python scripts/check_project.py --post-edit",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

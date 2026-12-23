@@ -17,7 +17,7 @@
 
 Kart kendisine ayrılan yüksekliği kullanır. Seviye filtresini değiştirmek için sol üstteki B2 veya C1 rozetine dokun.
 
-[Geliştirme ve test notları](AGENTS.md)
+[Geliştirme ve test notları](AGENTS.md) · [Yapay zekâ ile çalışma ve hook kurulumu](docs/ai/README.md)
 
 ### 1.4.0 · Hızlı kelime ekleme
 

@@ -1,5 +1,11 @@
 # LexiCard Android handoff
 
+## Working agreement
+
+Answer in Turkish unless requested otherwise. Prefer small, tested changes. Distinguish a question, a preview, source delivery and a published build. Report actual checks and remaining uncertainty. See [portable instructions](docs/ai/Yazilim-Asistani.md) and the [hook guide](docs/ai/README.md).
+
+Read the matching SKILL.md under .agents/skills/ when useful. Use scope-first for unclear scope, debug-first for regressions, change-review for reviews and handoff for session transfers. Use caveman-tr only when concise mode is requested. Use widget-check for RemoteViews changes and release-check before distribution. Mirror updates in .claude/skills/. Run `python scripts/check_project.py` and `python scripts/test_hooks.py -v` after changing the checks. Local hooks do not run on GitHub API commits.
+
 ## Release 1.4.0 (versionCode 7)
 
 1.4.0 is distributed as LexiCard 1.4, a separate installation because the 1.3.2 signing key was unavailable. Data from earlier packages stays in those apps. Do not recommend uninstalling them to migrate progress.
