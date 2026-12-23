@@ -31,7 +31,7 @@
         <receiver
             android:name=".widget.VocabWidgetProvider"
             android:exported="true"
-            android:label="LexiCard B2-C1 İngilizce">
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="com.lexicard.vocabwidget.ACTION_TOGGLE_REVEAL" />

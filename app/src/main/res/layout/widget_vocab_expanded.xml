@@ -1,11 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+<LinearLayout
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_widget_card"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="12dp">
 
     <!-- Refined Header Row -->
     <LinearLayout
@@ -41,20 +46,6 @@
             android:textColor="#94A3B8"
             android:textSize="12sp" />
 
-        <TextView
-            android:id="@+id/tv_widget_filter"
-            android:layout_width="wrap_content"
-            android:layout_height="26dp"
-            android:layout_marginEnd="6dp"
-            android:background="@drawable/bg_widget_icon_btn"
-            android:gravity="center"
-            android:paddingLeft="9dp"
-            android:paddingRight="9dp"
-            android:text="B2+C1"
-            android:textColor="#C7D2FE"
-            android:textSize="10.5sp"
-            android:textStyle="bold" />
-
         <ImageView
             android:id="@+id/btn_widget_speak"
             android:layout_width="28dp"
@@ -85,13 +76,17 @@
 
         <TextView
             android:id="@+id/tv_widget_word"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="12sp"
+            android:autoSizeMaxTextSize="29sp"
+            android:autoSizeStepGranularity="1sp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:maxLines="1"
             android:text="Resilient"
             android:textColor="#F8FAFC"
-            android:textSize="25sp"
+            android:textSize="29sp"
             android:textStyle="bold" />
 
         <TextView
@@ -105,7 +100,7 @@
             android:maxLines="1"
             android:text="/rɪˈzɪliənt/"
             android:textColor="#A5B4FC"
-            android:textSize="13.5sp" />
+            android:textSize="14.5sp" />
 
         <TextView
             android:id="@+id/tv_widget_progress"
@@ -131,18 +126,19 @@
         <TextView
             android:id="@+id/tv_widget_example"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
             android:background="@drawable/bg_widget_quote_box"
             android:ellipsize="end"
             android:lineSpacingExtra="3dp"
             android:maxLines="4"
             android:paddingLeft="13dp"
-            android:paddingTop="10dp"
+            android:paddingTop="6dp"
             android:paddingRight="13dp"
-            android:paddingBottom="10dp"
+            android:paddingBottom="6dp"
             android:text="“Children are often far more resilient than adults expect during difficult times.”"
             android:textColor="#E2E8F0"
-            android:textSize="14sp" />
+            android:textSize="16sp" />
     </LinearLayout>
 
     <!-- GUARANTEED VISIBLE Prominent Reveal Box -->
@@ -153,12 +149,12 @@
         android:layout_marginBottom="10dp"
         android:background="@drawable/bg_widget_reveal_hidden"
         android:gravity="center"
-        android:minHeight="44dp"
+        android:minHeight="76dp"
         android:orientation="vertical"
         android:paddingLeft="13dp"
-        android:paddingTop="10dp"
+        android:paddingTop="6dp"
         android:paddingRight="13dp"
-        android:paddingBottom="10dp">
+        android:paddingBottom="6dp">
 
         <LinearLayout
             android:id="@+id/layout_widget_reveal_prompt"
@@ -180,7 +176,7 @@
                 android:layout_marginStart="7dp"
                 android:text="Türkçe Anlamı ve Çeviriyi Göster"
                 android:textColor="#C7D2FE"
-                android:textSize="13.5sp"
+                android:textSize="14.5sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
@@ -192,7 +188,7 @@
             android:maxLines="2"
             android:text=""
             android:textColor="#7DD3FC"
-            android:textSize="15sp"
+            android:textSize="16sp"
             android:textStyle="bold"
             android:visibility="gone" />
 
@@ -219,7 +215,7 @@
         <LinearLayout
             android:id="@+id/btn_widget_learning"
             android:layout_width="0dp"
-            android:layout_height="36dp"
+            android:layout_height="46dp"
             android:layout_marginEnd="6dp"
             android:layout_weight="1"
             android:background="@drawable/bg_btn_learning"
@@ -242,14 +238,14 @@
                 android:layout_marginStart="7dp"
                 android:text="Öğreniyorum"
                 android:textColor="#FDE68A"
-                android:textSize="12.5sp"
+                android:textSize="14sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
         <LinearLayout
             android:id="@+id/btn_widget_known"
             android:layout_width="0dp"
-            android:layout_height="36dp"
+            android:layout_height="46dp"
             android:layout_marginStart="6dp"
             android:layout_weight="1"
             android:background="@drawable/bg_btn_known"
@@ -272,9 +268,10 @@
                 android:layout_marginStart="7dp"
                 android:text="Biliyorum"
                 android:textColor="#A7F3D0"
-                android:textSize="12.5sp"
+                android:textSize="14sp"
                 android:textStyle="bold" />
         </LinearLayout>
     </LinearLayout>
 
 </LinearLayout>
+</FrameLayout>

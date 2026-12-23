@@ -11,7 +11,17 @@
 
 ## 📲 Doğrudan İndir ve Kur (APK)
 
-Android telefonundan aşağıdaki bağlantıya dokunarak kurulum dosyasını tek tıkla doğrudan indirebilirsin *(önceki sürüm kuruluyorsa verilerini kaybetmeden üzerine günceller)*:
+### LexiCard Preview 1.3.1
+
+**[Preview APK’sını indir](https://github.com/ygoksu/lexicard-english-widget/raw/main/releases/LexiCard-1.3.1-preview.apk)**
+
+Kart artık kendisine ayrılan yüksekliği kullanıyor. Seviye filtresini değiştirmek için sol üstteki B2 veya C1 rozetine dokun.
+
+Bu test sürümü, Preview 1.3.0 üzerine kurulabilir. Kurulumdan sonra widget listesinde **LexiCard Preview** adını seç. Kararlı sürüm ayrı çalışır ve ilerleme bilgileri iki uygulama arasında aktarılmaz. Mevcut uygulamanı silmene gerek yok.
+
+[Geliştirme ve test notları](AGENTS.md)
+
+### Kararlı sürüm 1.2.0
 
 👉 **[📥 LexiCard-B2-C1-Widget.apk İndir (v1.2.0)](https://github.com/ygoksu/lexicard-english-widget/raw/main/releases/LexiCard-B2-C1-Widget.apk)**  
 *(Alternatif olarak [`releases/`](https://github.com/ygoksu/lexicard-english-widget/tree/main/releases) klasöründen veya [Releases](https://github.com/ygoksu/lexicard-english-widget/releases/latest) sayfasından da indirebilirsin.)*

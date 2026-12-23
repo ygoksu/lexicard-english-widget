@@ -128,25 +128,13 @@ class VocabWidgetProvider : AppWidgetProvider() {
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 // Breakpoints tuned for real modern phone grids:
-                // 2 rows (2x4) is typically 110dp..245dp tall -> uses compactWide/compactNarrow
+                // 2 rows (2x4) is typically 110dp..245dp tall -> uses compact
                 // 3 rows (3x4) is typically >= 255dp tall -> uses medium
-                // 4+ rows (4x4) is typically >= 345dp tall -> uses expanded
-                val compactNarrow = buildVariantViews(
+                // 4+ rows (4x4) is typically >= 315dp tall -> uses expanded
+                val compact = buildVariantViews(
                     context = context,
                     layoutResId = R.layout.widget_vocab_compact,
                     isCompact = true,
-                    showFilterPill = false,
-                    filter = filter,
-                    stats = stats,
-                    currentWord = currentWord,
-                    wordStatus = wordStatus,
-                    isRevealed = isRevealed
-                )
-                val compactWide = buildVariantViews(
-                    context = context,
-                    layoutResId = R.layout.widget_vocab_compact,
-                    isCompact = true,
-                    showFilterPill = true,
                     filter = filter,
                     stats = stats,
                     currentWord = currentWord,
@@ -157,7 +145,6 @@ class VocabWidgetProvider : AppWidgetProvider() {
                     context = context,
                     layoutResId = R.layout.widget_vocab_card,
                     isCompact = false,
-                    showFilterPill = true,
                     filter = filter,
                     stats = stats,
                     currentWord = currentWord,
@@ -168,7 +155,6 @@ class VocabWidgetProvider : AppWidgetProvider() {
                     context = context,
                     layoutResId = R.layout.widget_vocab_expanded,
                     isCompact = false,
-                    showFilterPill = true,
                     filter = filter,
                     stats = stats,
                     currentWord = currentWord,
@@ -177,31 +163,29 @@ class VocabWidgetProvider : AppWidgetProvider() {
                 )
 
                 val sizeMap = mapOf(
-                    SizeF(120f, 70f) to compactNarrow,
-                    SizeF(220f, 70f) to compactWide,
+                    SizeF(120f, 70f) to compact,
                     SizeF(220f, 255f) to medium,
-                    SizeF(240f, 345f) to expanded
+                    SizeF(240f, 315f) to expanded
                 )
                 appWidgetManager.updateAppWidget(appWidgetId, RemoteViews(sizeMap))
             } else {
                 val options = optionsOverride ?: appWidgetManager.getAppWidgetOptions(appWidgetId)
-                val portraitWidth = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250)
                 val portraitHeight = options.getInt(
                     AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT,
                     options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 140)
                 )
 
                 val views = when {
-                    portraitHeight >= 345 -> buildVariantViews(
-                        context, R.layout.widget_vocab_expanded, false, true,
+                    portraitHeight >= 315 -> buildVariantViews(
+                        context, R.layout.widget_vocab_expanded, false,
                         filter, stats, currentWord, wordStatus, isRevealed
                     )
                     portraitHeight >= 255 -> buildVariantViews(
-                        context, R.layout.widget_vocab_card, false, portraitWidth >= 220,
+                        context, R.layout.widget_vocab_card, false,
                         filter, stats, currentWord, wordStatus, isRevealed
                     )
                     else -> buildVariantViews(
-                        context, R.layout.widget_vocab_compact, true, portraitWidth >= 220,
+                        context, R.layout.widget_vocab_compact, true,
                         filter, stats, currentWord, wordStatus, isRevealed
                     )
                 }
@@ -213,7 +197,6 @@ class VocabWidgetProvider : AppWidgetProvider() {
             context: Context,
             layoutResId: Int,
             isCompact: Boolean,
-            showFilterPill: Boolean,
             filter: LevelFilter,
             stats: VocabStats,
             currentWord: VocabWord?,
@@ -222,16 +205,12 @@ class VocabWidgetProvider : AppWidgetProvider() {
         ): RemoteViews {
             val views = RemoteViews(context.packageName, layoutResId)
 
-            // Compact filter pill & open app button
-            views.setViewVisibility(
-                R.id.tv_widget_filter,
-                if (showFilterPill) View.VISIBLE else View.GONE
-            )
-            views.setTextViewText(R.id.tv_widget_filter, filter.shortLabel)
+            // Keep the level shortcut without a second badge.
             views.setOnClickPendingIntent(
-                R.id.tv_widget_filter,
+                R.id.tv_widget_level,
                 buildBroadcastPendingIntent(context, ACTION_CYCLE_LEVEL, 104)
             )
+            views.setContentDescription(R.id.tv_widget_level, "Seviye filtresini değiştir. Seçili filtre: ${filter.labelTr}")
             views.setOnClickPendingIntent(
                 R.id.btn_widget_open_app,
                 buildOpenAppPendingIntent(context, 105)
@@ -337,7 +316,7 @@ class VocabWidgetProvider : AppWidgetProvider() {
             views.setTextViewText(R.id.tv_widget_example, styledExample)
             views.setViewVisibility(R.id.tv_widget_example, View.VISIBLE)
 
-            // Prominent Reveal Box (always visible outside 0dp/weight=1 container)
+            // Reveal panel
             if (isRevealed) {
                 views.setInt(
                     R.id.layout_widget_reveal_box,
