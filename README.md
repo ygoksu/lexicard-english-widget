@@ -1,9 +1,9 @@
 # 🇬🇧 LexiCard — B2 & C1 İngilizce Ana Ekran Widget'ı (Android)
 
-[![Android](https://img.shields.io/badge/Android-8.0%2B%20(API%2026%2B)-3DDC84?logo=android&logoColor=white)](https://github.com/ygoksu/lexicard-english-widget/releases/latest)
+[![Android](https://img.shields.io/badge/Android-8.0%2B%20(API%2026%2B)-3DDC84?logo=android&logoColor=white)](https://github.com/ygoksu/lexicard-english-widget/raw/main/releases/LexiCard-B2-C1-Widget.apk)
 [![Kotlin](https://img.shields.io/badge/Kotlin-1.9-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Seviye](https://img.shields.io/badge/Seviye-B2%20%26%20C1%20(200%2B%20Kart%20%2B%20Haftalık)-6366F1)](https://github.com/ygoksu/lexicard-english-widget)
-[![APK İndir](https://img.shields.io/badge/APK%20İndir-v1.2.0-10B981?logo=android)](https://github.com/ygoksu/lexicard-english-widget/raw/main/releases/LexiCard-B2-C1-Widget.apk)
+[![APK İndir](https://img.shields.io/badge/APK%20İndir-v1.3.2-10B981?logo=android)](https://github.com/ygoksu/lexicard-english-widget/raw/main/releases/LexiCard-B2-C1-Widget.apk)
 
 **LexiCard**, Android telefonunun ana ekranına yerleştirebileceğin, **200+ seçkin B2 & C1** başlangıç kelimesine ek olarak **her hafta otomatik güncellenen yeni kelimelerle** sürekli zenginleşen yerel (native) bir Android uygulaması ve **Responsive Ana Ekran Flashcard Widget'ıdır**.
 
@@ -11,20 +11,13 @@
 
 ## 📲 Doğrudan İndir ve Kur (APK)
 
-### LexiCard Preview 1.3.1
+**[LexiCard 1.3.2 APK’sını indir](https://github.com/ygoksu/lexicard-english-widget/raw/main/releases/LexiCard-B2-C1-Widget.apk)**
 
-**[Preview APK’sını indir](https://github.com/ygoksu/lexicard-english-widget/raw/main/releases/LexiCard-1.3.1-preview.apk)**
+Uygulama ve widget listesinde artık **LexiCard** adı görünür. 1.3.0 veya 1.3.1 kuruluysa uygulamayı silmeden **Güncelle** seçeneğini kullan. 1.2.0 farklı bir paket kimliğine sahiptir ve o sürümdeki ilerleme otomatik aktarılmaz.
 
-Kart artık kendisine ayrılan yüksekliği kullanıyor. Seviye filtresini değiştirmek için sol üstteki B2 veya C1 rozetine dokun.
-
-Bu test sürümü, Preview 1.3.0 üzerine kurulabilir. Kurulumdan sonra widget listesinde **LexiCard Preview** adını seç. Kararlı sürüm ayrı çalışır ve ilerleme bilgileri iki uygulama arasında aktarılmaz. Mevcut uygulamanı silmene gerek yok.
+Kart kendisine ayrılan yüksekliği kullanır. Seviye filtresini değiştirmek için sol üstteki B2 veya C1 rozetine dokun.
 
 [Geliştirme ve test notları](AGENTS.md)
-
-### Kararlı sürüm 1.2.0
-
-👉 **[📥 LexiCard-B2-C1-Widget.apk İndir (v1.2.0)](https://github.com/ygoksu/lexicard-english-widget/raw/main/releases/LexiCard-B2-C1-Widget.apk)**  
-*(Alternatif olarak [`releases/`](https://github.com/ygoksu/lexicard-english-widget/tree/main/releases) klasöründen veya [Releases](https://github.com/ygoksu/lexicard-english-widget/releases/latest) sayfasından da indirebilirsin.)*
 
 ### Kurulum ve Boyutlandırma Adımları
 1. Yukarıdaki bağlantıdan `.apk` dosyasını Android telefonuna indir ve dosyaya dokunarak yükle.
