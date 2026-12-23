@@ -63,6 +63,7 @@ class MainActivity : AppCompatActivity() {
         bindViews()
         setupRecyclerView()
         setupInteractions()
+        intent.getStringExtra("manual_word")?.let { showAddCustomWordDialog(it) }
         refreshDashboardAndList()
 
         if (com.lexicard.vocabwidget.sync.WeeklyWordSyncManager.isSyncDue(this)) {
@@ -133,7 +134,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         findViewById<TextView>(R.id.btn_add_custom_word).setOnClickListener {
-            showAddCustomWordDialog()
+            startActivity(android.content.Intent(this, QuickAddActivity::class.java))
         }
 
         btnSyncWeekly.setOnClickListener {
@@ -317,9 +318,10 @@ class MainActivity : AppCompatActivity() {
             .show()
     }
 
-    private fun showAddCustomWordDialog() {
+    private fun showAddCustomWordDialog(initial: String) {
         val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_add_word, null)
         val etWord = dialogView.findViewById<EditText>(R.id.et_custom_word)
+        etWord.setText(initial)
         val rbC1 = dialogView.findViewById<RadioButton>(R.id.rb_level_c1)
         val etPos = dialogView.findViewById<EditText>(R.id.et_custom_pos)
         val etMeaning = dialogView.findViewById<EditText>(R.id.et_custom_meaning_tr)

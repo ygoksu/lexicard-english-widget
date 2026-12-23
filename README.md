@@ -19,6 +19,16 @@ Kart kendisine ayrılan yüksekliği kullanır. Seviye filtresini değiştirmek 
 
 [Geliştirme ve test notları](AGENTS.md)
 
+### Kaynak kodunda 1.4.0 · Hızlı kelime ekleme
+
+Bu özellik henüz yukarıdaki 1.3.2 APK’sında yok. Widget’ın ön yüzünde **+ Kelime ekle** düğmesine dokun, İngilizce bir kelime yaz ve klavyeden onayla. Uygulamadaki ekleme düğmesi de aynı pencereyi açar. Elle ekleme seçeneği korunur.
+
+- Kelime kayıtlıysa aynı kart tekrar kullanılır. “Biliyorum” olarak işaretlenmiş kartlar da “Öğreniyorum” listesine döner. Widget yeni kartı hemen gösterir. Etkin filtre kartı dışlıyorsa iki seviye birlikte açılır.
+- Örnek olarak `shed` için çevrimdışı bir kart var. “Most trees **shed** their leaves in autumn.” cümlesinde “dökmek” anlamını kullanır.
+- Diğer yeni kelimeler [Free Dictionary API](https://dictionaryapi.dev/) ile aranır. Uygun örnek bulunmazsa [Tatoeba](https://tatoeba.org/) üzerinden doğrudan eşleştirilmiş İngilizce ve Türkçe cümleler aranır. Uygulama kaynak bilgisini kartın altında gösterir.
+- Arama sırasında kelime ilgili servislere, çeviri için gerekirse tanım ve örnek cümle mevcut Google çeviri uç noktasına gönderilir. API anahtarı gerekmez. Bu gayriresmî çeviri uç noktasının erişimi değişebilir. Çeviriler hatalı olabilir. Tam bir kart üretilemezse kayıt yapılmaz.
+- Başlangıç listesi `app/src/main/assets/words.json` içinde 100 B2 ve 100 C1 kartı içerir. Otomatik eklenenlerde 8 veya daha fazla harf C1, daha kısa kelimeler B2 kabul edilir. Bu yaklaşık sınıflandırma CEFR değerlendirmesi değildir.
+
 ### Kurulum ve Boyutlandırma Adımları
 1. Yukarıdaki bağlantıdan `.apk` dosyasını Android telefonuna indir ve dosyaya dokunarak yükle.
 2. **LexiCard** uygulamasını aç ve üstteki **"📌 Widget'ı Ana Ekrana Ekle"** butonuna dokun *(varsayılan olarak kompakt **2x4** boyutunda yerleşir)*.

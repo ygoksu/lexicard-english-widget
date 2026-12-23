@@ -22,6 +22,7 @@ import com.lexicard.vocabwidget.model.VocabWord
 import com.lexicard.vocabwidget.model.WordStatus
 import com.lexicard.vocabwidget.tts.TtsController
 import com.lexicard.vocabwidget.ui.MainActivity
+import com.lexicard.vocabwidget.ui.QuickAddActivity
 
 class VocabWidgetProvider : AppWidgetProvider() {
 
@@ -204,6 +205,14 @@ class VocabWidgetProvider : AppWidgetProvider() {
             isRevealed: Boolean
         ): RemoteViews {
             val views = RemoteViews(context.packageName, layoutResId)
+
+            val addIntent = Intent(context, QuickAddActivity::class.java)
+            views.setOnClickPendingIntent(R.id.btn_quick_add, PendingIntent.getActivity(
+                context, 109, addIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            ))
+            // Let the full translation use both columns while the card is flipped.
+            views.setViewVisibility(R.id.btn_quick_add,
+                if (isRevealed && currentWord != null) View.GONE else View.VISIBLE)
 
             // Keep the level shortcut without a second badge.
             views.setOnClickPendingIntent(

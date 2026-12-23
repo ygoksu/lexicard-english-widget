@@ -38,7 +38,8 @@ data class VocabWord(
     val exampleEn: String,
     val highlight: String,
     val exampleTr: String,
-    val isCustom: Boolean = false
+    val isCustom: Boolean = false,
+    val source: String = ""
 )
 
 data class VocabStats(

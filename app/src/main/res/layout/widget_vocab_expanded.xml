@@ -143,66 +143,95 @@
 
     <!-- GUARANTEED VISIBLE Prominent Reveal Box -->
     <LinearLayout
-        android:id="@+id/layout_widget_reveal_box"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="10dp"
-        android:background="@drawable/bg_widget_reveal_hidden"
-        android:gravity="center"
-        android:minHeight="76dp"
-        android:orientation="vertical"
-        android:paddingLeft="13dp"
-        android:paddingTop="6dp"
-        android:paddingRight="13dp"
-        android:paddingBottom="6dp">
+        android:orientation="horizontal">
 
         <LinearLayout
-            android:id="@+id/layout_widget_reveal_prompt"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:id="@+id/layout_widget_reveal_box"
+            android:layout_width="0dp"
+            android:layout_weight="1.55"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_widget_reveal_hidden"
             android:gravity="center"
-            android:orientation="horizontal">
+            android:minHeight="76dp"
+            android:orientation="vertical"
+            android:paddingLeft="13dp"
+            android:paddingTop="6dp"
+            android:paddingRight="13dp"
+            android:paddingBottom="6dp">
 
-            <ImageView
-                android:layout_width="16dp"
-                android:layout_height="16dp"
-                android:contentDescription="@null"
-                android:src="@drawable/ic_sf_eye" />
+            <LinearLayout
+                android:id="@+id/layout_widget_reveal_prompt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_sf_eye" />
+
+                <TextView
+                    android:id="@+id/tv_widget_reveal_prompt"
+                    android:autoSizeTextType="uniform"
+                    android:autoSizeMinTextSize="9sp"
+                    android:autoSizeMaxTextSize="14sp"
+                    android:autoSizeStepGranularity="1sp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="7dp"
+                    android:text="Anlamı göster"
+                    android:textColor="#C7D2FE"
+                    android:textSize="14.5sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
             <TextView
-                android:id="@+id/tv_widget_reveal_prompt"
-                android:layout_width="wrap_content"
+                android:id="@+id/tv_widget_meaning_tr"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="7dp"
-                android:text="Türkçe Anlamı ve Çeviriyi Göster"
-                android:textColor="#C7D2FE"
-                android:textSize="14.5sp"
-                android:textStyle="bold" />
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:text=""
+                android:textColor="#7DD3FC"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tv_widget_example_tr"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:ellipsize="end"
+                android:maxLines="3"
+                android:text=""
+                android:textColor="#CBD5E1"
+                android:textSize="13sp"
+                android:visibility="gone" />
         </LinearLayout>
 
         <TextView
-            android:id="@+id/tv_widget_meaning_tr"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:ellipsize="end"
-            android:maxLines="2"
-            android:text=""
-            android:textColor="#7DD3FC"
-            android:textSize="16sp"
+            android:id="@+id/btn_quick_add"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_widget_icon_btn"
+            android:gravity="center"
+            android:text="+ Kelime ekle"
+            android:textColor="#D8E1FF"
             android:textStyle="bold"
-            android:visibility="gone" />
-
-        <TextView
-            android:id="@+id/tv_widget_example_tr"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:ellipsize="end"
-            android:maxLines="3"
-            android:text=""
-            android:textColor="#CBD5E1"
-            android:textSize="13sp"
-            android:visibility="gone" />
+            android:maxLines="2"
+            android:paddingHorizontal="3dp"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="9sp"
+            android:autoSizeMaxTextSize="14sp"
+            android:autoSizeStepGranularity="1sp" />
     </LinearLayout>
 
     <!-- Proportional Bottom Buttons (36dp) -->

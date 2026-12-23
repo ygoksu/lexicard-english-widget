@@ -76,7 +76,7 @@ class WordAdapter(
 
             if (word.exampleTr.isNotBlank()) {
                 tvExampleTr.visibility = View.VISIBLE
-                tvExampleTr.text = word.exampleTr
+                tvExampleTr.text = listOf(word.exampleTr, word.source).filter { it.isNotBlank() }.joinToString("\n")
             } else {
                 tvExampleTr.visibility = View.GONE
             }

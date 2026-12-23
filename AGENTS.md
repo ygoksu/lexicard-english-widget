@@ -1,6 +1,14 @@
 # LexiCard Android handoff
 
-## Current state
+## Source-only 1.4.0 (versionCode 7)
+
+The owner requested source only. The GitHub download remains 1.3.2. Do not overwrite it with a differently signed APK. The earlier signing key was unavailable in the new build environment.
+
+QuickAddActivity is a non-exported dialog launched by an immutable activity PendingIntent and the in-app add button. Keep the manual form accessible. All three widget XML variants split the reveal row and restore its full width when showing a translation. QuickLookup uses a local shed card, then Free Dictionary API with the existing translation helper, or direct Tatoeba translations when the dictionary has no suitable example. Store attribution in VocabWord.source. No generated placeholder sentences for quick add. VocabRepository.learnNow reuses existing IDs, sets LEARNING, selects the word and clears the reveal state. A conflicting filter switches to ALL.
+
+Device checks still needed: try shed offline, an unseen word online, re-adding a known card, cancel during lookup, flipping the translation and narrow widget widths. Unit tests use fixtures and do not exercise Android launcher rendering.
+
+## Previous release
 
 The owner wants a full-height home screen card with tight spacing between the word, example, translation and actions. Keep the dark palette, highlighted word, IPA, speech and app shortcuts. The visible badge shows the current word's level. Tapping it cycles the filter. Do not restore the separate B2+C1 pill. The in-app filter remains available.
 
@@ -10,7 +18,7 @@ This snapshot builds on GitHub commit 8f6c402. The previous 1.3.0 preview center
 
 - app/src/main/java/com/lexicard/vocabwidget/widget/VocabWidgetProvider.kt builds RemoteViews. Android 12+ uses a size map with compact, medium (220×255 dp) and expanded (240×315 dp) layouts. Older devices use height thresholds. Update both paths together.
 - app/src/main/res/layout/widget_vocab_{compact,card,expanded}.xml share view IDs. The expanded layout increases typography and button size. Compact shares vertical space with the reveal and action rows.
-- app/build.gradle.kts sets versionCode 6 and versionName 1.3.2. Local debug builds append .debug to the application ID and -debug to the version. The manifest uses the LexiCard app label for both launcher and widget picker.
+- The published APK has versionCode 6 and versionName 1.3.2. Local debug builds append .debug to the application ID and -debug to the version. The manifest uses the LexiCard app label for both launcher and widget picker.
 - Vocabulary data, scheduling, TTS and weekly sync are unchanged.
 
 ## Distribution and signing

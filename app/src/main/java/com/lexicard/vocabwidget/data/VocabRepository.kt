@@ -221,6 +221,21 @@ class VocabRepository(private val context: Context) {
         ensureValidCurrentWord()
     }
 
+    fun learnNow(candidate: VocabWord): VocabWord {
+        val existing = findWord(getAllWords(), candidate.word)
+        val card = existing ?: candidate.copy(isCustom = true)
+        val edit = prefs.edit()
+        if (existing == null) {
+            edit.putString(KEY_CUSTOM_WORDS, serializeWordsJson(listOf(card) + loadCustomWords()))
+        }
+        if (!getLevelFilter().matches(card.level)) edit.putString(KEY_LEVEL_FILTER, LevelFilter.ALL.name)
+        edit.putString(KEY_STATUS_PREFIX + card.id, WordStatus.LEARNING.name)
+            .putString(KEY_CURRENT_WORD_ID, card.id)
+            .putBoolean(KEY_IS_REVEALED, false)
+            .apply()
+        return card
+    }
+
     fun addCustomWord(
         word: String,
         level: String,
@@ -244,16 +259,7 @@ class VocabRepository(private val context: Context) {
             isCustom = true
         )
 
-        val updatedCustom = listOf(newWord) + loadCustomWords()
-        prefs.edit().putString(KEY_CUSTOM_WORDS, serializeWordsJson(updatedCustom)).apply()
-
-        if (getLevelFilter().matches(newWord.level)) {
-            prefs.edit()
-                .putString(KEY_CURRENT_WORD_ID, newWord.id)
-                .putBoolean(KEY_IS_REVEALED, false)
-                .apply()
-        }
-        return newWord
+        return learnNow(newWord)
     }
 
     fun deleteCustomWord(wordId: String) {
@@ -396,6 +402,9 @@ class VocabRepository(private val context: Context) {
         private const val KEY_TODAY_DATE = "today_date"
         private const val KEY_TODAY_COUNT = "today_studied_count"
 
+        internal fun findWord(words: List<VocabWord>, input: String): VocabWord? =
+            words.firstOrNull { it.word.equals(input.trim(), ignoreCase = true) }
+
         fun serializeWordsJson(words: List<VocabWord>): String {
             val arr = JSONArray()
             for (w in words) {
@@ -409,6 +418,7 @@ class VocabRepository(private val context: Context) {
                     put("exampleEn", w.exampleEn)
                     put("highlight", w.highlight)
                     put("exampleTr", w.exampleTr)
+                    if (w.source.isNotBlank()) put("source", w.source)
                 }
                 arr.put(obj)
             }
@@ -432,6 +442,7 @@ class VocabRepository(private val context: Context) {
                         exampleEn = obj.getString("exampleEn"),
                         highlight = obj.optString("highlight", wordText.lowercase()),
                         exampleTr = obj.optString("exampleTr", ""),
+                        source = obj.optString("source", ""),
                         isCustom = isCustomDefault
                     )
                 )

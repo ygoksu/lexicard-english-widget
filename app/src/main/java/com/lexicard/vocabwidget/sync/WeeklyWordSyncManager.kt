@@ -286,7 +286,7 @@ object WeeklyWordSyncManager {
         )
     }
 
-    private fun translateEnToTr(text: String): String {
+    internal fun translateEnToTr(text: String): String {
         if (text.isBlank()) return ""
         return runCatching {
             val q = URLEncoder.encode(text.trim(), "UTF-8")
@@ -305,7 +305,7 @@ object WeeklyWordSyncManager {
         }.getOrDefault("")
     }
 
-    private fun httpGet(urlString: String): String {
+    internal fun httpGet(urlString: String): String {
         val conn = (URL(urlString).openConnection() as HttpURLConnection).apply {
             requestMethod = "GET"
             connectTimeout = 10_000
