@@ -4,12 +4,13 @@ build/
 app/build/
 local.properties
 
-# Keystores & compiled binaries (published via GitHub Releases)
+# Keystores & build binaries (official downloadable APK lives in releases/)
 keystore.properties
 app/keystore/
 *.jks
 *.keystore
 *.apk
+!releases/*.apk
 *.aab
 
 # IDE files

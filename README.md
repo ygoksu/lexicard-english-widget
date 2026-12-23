@@ -3,7 +3,7 @@
 [![Android](https://img.shields.io/badge/Android-8.0%2B%20(API%2026%2B)-3DDC84?logo=android&logoColor=white)](https://github.com/ygoksu/lexicard-english-widget/releases/latest)
 [![Kotlin](https://img.shields.io/badge/Kotlin-1.9-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Seviye](https://img.shields.io/badge/Seviye-B2%20%26%20C1%20(80%2B%20Kart)-6366F1)](https://github.com/ygoksu/lexicard-english-widget)
-[![APK İndir](https://img.shields.io/badge/APK%20İndir-v1.0.0-10B981?logo=github)](https://github.com/ygoksu/lexicard-english-widget/releases/latest/download/LexiCard-B2-C1-Widget.apk)
+[![APK İndir](https://img.shields.io/badge/APK%20İndir-v1.0.0-10B981?logo=android)](https://github.com/ygoksu/lexicard-english-widget/raw/main/releases/LexiCard-B2-C1-Widget.apk)
 
 **LexiCard**, Android telefonunun ana ekranına yerleştirebileceğin, **B2 ve C1 seviye** İngilizce kelimeleri gerçek örnek cümleler, sesli telaffuz (TTS) ve akıllı aralıklı tekrar (*Spaced Repetition*) mantığıyla öğreten yerel (native) bir Android uygulaması ve **Ana Ekran Flashcard Widget'ıdır**.
 
@@ -11,10 +11,10 @@
 
 ## 📲 Doğrudan İndir ve Kur (APK)
 
-Android telefonundan aşağıdaki bağlantıya dokunarak kurulum dosyasını doğrudan indirebilirsin:
+Android telefonundan aşağıdaki bağlantıya dokunarak kurulum dosyasını tek tıkla doğrudan indirebilirsin:
 
-👉 **[📥 LexiCard-B2-C1-Widget.apk İndir (v1.0.0)](https://github.com/ygoksu/lexicard-english-widget/releases/latest/download/LexiCard-B2-C1-Widget.apk)**  
-*(Alternatif olarak [Releases](https://github.com/ygoksu/lexicard-english-widget/releases/latest) sayfasından tüm sürümlere ulaşabilirsin.)*
+👉 **[📥 LexiCard-B2-C1-Widget.apk İndir (v1.0.0 — 4.5 MB)](https://github.com/ygoksu/lexicard-english-widget/raw/main/releases/LexiCard-B2-C1-Widget.apk)**  
+*(Alternatif olarak [`releases/`](https://github.com/ygoksu/lexicard-english-widget/tree/main/releases) klasöründen veya [Releases](https://github.com/ygoksu/lexicard-english-widget/releases/tag/v1.0.0) sayfasından da indirebilirsin.)*
 
 ### Kurulum Adımları
 1. Yukarıdaki bağlantıdan `.apk` dosyasını Android telefonuna indir ve dosyaya dokunarak yükle *(tarayıcın sorarsa "Bilinmeyen uygulamaları yüklemeye izin ver" seçeneğini onayla)*.
