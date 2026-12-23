@@ -2,10 +2,10 @@
 
 [![Android](https://img.shields.io/badge/Android-8.0%2B%20(API%2026%2B)-3DDC84?logo=android&logoColor=white)](https://github.com/ygoksu/lexicard-english-widget/releases/latest)
 [![Kotlin](https://img.shields.io/badge/Kotlin-1.9-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
-[![Seviye](https://img.shields.io/badge/Seviye-B2%20%26%20C1%20(80%2B%20Kart)-6366F1)](https://github.com/ygoksu/lexicard-english-widget)
-[![APK İndir](https://img.shields.io/badge/APK%20İndir-v1.1.0-10B981?logo=android)](https://github.com/ygoksu/lexicard-english-widget/raw/main/releases/LexiCard-B2-C1-Widget.apk)
+[![Seviye](https://img.shields.io/badge/Seviye-B2%20%26%20C1%20(200%2B%20Kart%20%2B%20Haftalık)-6366F1)](https://github.com/ygoksu/lexicard-english-widget)
+[![APK İndir](https://img.shields.io/badge/APK%20İndir-v1.2.0-10B981?logo=android)](https://github.com/ygoksu/lexicard-english-widget/raw/main/releases/LexiCard-B2-C1-Widget.apk)
 
-**LexiCard**, Android telefonunun ana ekranına yerleştirebileceğin, **B2 ve C1 seviye** İngilizce kelimeleri gerçek örnek cümleler, sesli telaffuz (TTS) ve akıllı aralıklı tekrar (*Spaced Repetition*) mantığıyla öğreten yerel (native) bir Android uygulaması ve **Responsive Ana Ekran Flashcard Widget'ıdır**.
+**LexiCard**, Android telefonunun ana ekranına yerleştirebileceğin, **200+ seçkin B2 & C1** başlangıç kelimesine ek olarak **her hafta otomatik güncellenen yeni kelimelerle** sürekli zenginleşen yerel (native) bir Android uygulaması ve **Responsive Ana Ekran Flashcard Widget'ıdır**.
 
 ---
 
@@ -13,7 +13,7 @@
 
 Android telefonundan aşağıdaki bağlantıya dokunarak kurulum dosyasını tek tıkla doğrudan indirebilirsin *(önceki sürüm kuruluyorsa verilerini kaybetmeden üzerine günceller)*:
 
-👉 **[📥 LexiCard-B2-C1-Widget.apk İndir (v1.1.0 — 4.5 MB)](https://github.com/ygoksu/lexicard-english-widget/raw/main/releases/LexiCard-B2-C1-Widget.apk)**  
+👉 **[📥 LexiCard-B2-C1-Widget.apk İndir (v1.2.0)](https://github.com/ygoksu/lexicard-english-widget/raw/main/releases/LexiCard-B2-C1-Widget.apk)**  
 *(Alternatif olarak [`releases/`](https://github.com/ygoksu/lexicard-english-widget/tree/main/releases) klasöründen veya [Releases](https://github.com/ygoksu/lexicard-english-widget/releases/latest) sayfasından da indirebilirsin.)*
 
 ### Kurulum ve Boyutlandırma Adımları
@@ -25,11 +25,14 @@ Android telefonundan aşağıdaki bağlantıya dokunarak kurulum dosyasını tek
 
 ## ✨ Öne Çıkan Özellikler
 
+- 🌐 **Haftalık Otomatik Yeni Kelime Akışı (200+ Başlangıç + Sürekli Güncelleme):**
+  - Kutudan çıktığı anda **100 adet B2 + 100 adet C1 (toplam 200)** çevrimdışı kelime kartı içerir.
+  - Hem Android `WorkManager` arka plan servisi (haftada 1 kez otomatik) hem de bu repodaki **GitHub Actions** haftalık zamanlayıcısı (`.github/workflows/weekly-words.yml`) üzerinden **Collins English Learners & Günün Kelimeleri (Word of the Day)** beslemelerinden her hafta yeni kelimeler, IPA okunuşları, örnek cümleleri ve Türkçe çevirileriyle otomatik çekilip havuza eklenir. İstersen uygulama içindeki **"Şimdi Çek"** butonuyla istediğin an manuel de tetikleyebilirsin.
 - 📐 **Tam Responsive Tasarım & iOS (SF Symbols) İkonografi:**
-  - Varsayılan **2x4** kompakt boyuttan **3x4** ve **4x4** geniş boyutlara kadar her ızgara ölçüsüne özel dinamik yerleşim (`SizeF` anlık boyut geçişi) ve iPhone (SF Symbols) tarzı ince çizgili vektör ikonlar.
+  - **2x4** kompakt boyuttan **3x4** ve **4x4** geniş boyutlara kadar her ölçüde kırpılmayan belirgin **"Türkçe Anlamı Göster"** alanı, zarif kompakt üst rozetler ve iPhone (SF Symbols) tarzı ince çizgili vektör ikonlar.
 - 🃏 **Flashcard Mantığıyla Ana Ekran Widget'ı:**
   - Kartın ön yüzünde İngilizce kelime, **IPA fonetik okunuşu** (`/rɪˈzɪliənt/`), kelime türü (`Sıfat`, `Fiil`, `İsim`) ve kelimenin **altın sarısıyla vurgulandığı** doğal bir örnek cümle yer alır.
-  - Karta dokunduğunda kelimenin **Türkçe anlamı** ve örnek cümlenin **Türkçe çevirisi** anında açılır.
+  - **"Türkçe Anlamı Göster"** butonuna (veya kelimeye/cümleye) dokunduğunda kelimenin **Türkçe anlamı** ve örnek cümlenin **Türkçe çevirisi** anında açılır.
 - 🧠 **Akıllı Aralıklı Tekrar (`Öğreniyorum` & `Biliyorum`):**
   - **Öğreniyorum:** Kelimeyi yüksek öncelikli tekrar havuzuna alır. Algoritma yeni kelimelerle birlikte *Öğreniyorum* havuzundaki kelimeleri **%65 ağırlıkla** sık sık tekrar karşına çıkarır.
   - **Biliyorum:** Kelimeyi öğrenilenler listesine ayırır ve ana ekran widget döngüsünden çıkarır (istediğin zaman uygulama içinden tekrar havuza alabilirsin).
@@ -58,16 +61,20 @@ flowchart LR
 
 ```text
 LexiCard/
+├── .github/workflows/weekly-words.yml      # Her Pazartesi otomatik çalışan haftalık kelime güncelleyici
+├── feed/weekly_words.json                  # Bulut üzerinden senkronize edilen haftalık yeni kelimeler
+├── scripts/update_weekly_words.py          # Collins & Günün Kelimeleri RSS çekici ve Türkçe çeviri betiği
 ├── app/
 │   ├── src/main/
 │   │   ├── assets/
-│   │   │   └── words.json                  # 80 adet seçkin B2 (40) & C1 (40) kelime kartı
+│   │   │   └── words.json                  # 200 adet seçkin B2 (100) & C1 (100) çevrimdışı kelime kartı
 │   │   ├── java/com/lexicard/vocabwidget/
 │   │   │   ├── model/VocabModels.kt        # Veri modelleri ve HTML cümle vurgulama motoru
 │   │   │   ├── data/SpacedRepetitionEngine.kt # Ağırlıklı akıllı tekrar algoritması
-│   │   │   ├── data/VocabRepository.kt     # SharedPreferences durum, seri (streak) ve özel kelime yönetimi
+│   │   │   ├── data/VocabRepository.kt     # Durum, seri (streak), özel ve haftalık kelime havuzu yönetimi
+│   │   │   ├── sync/WeeklyWordSyncManager.kt # Android WorkManager (7 günde 1) arka plan kelime senkronizasyonu
 │   │   │   ├── tts/TtsController.kt        # Ana ekrandan arka planda çalışan sesli okuma kontrolcüsü
-│   │   │   ├── widget/VocabWidgetProvider.kt # Android AppWidgetProvider (RemoteViews)
+│   │   │   ├── widget/VocabWidgetProvider.kt # Responsive Android AppWidgetProvider (RemoteViews)
 │   │   │   └── ui/                         # MainActivity & RecyclerView kelime listesi arayüzü
 │   │   └── res/
 │   │       ├── drawable/ic_sf_*.xml        # iPhone (SF Symbols) tarzı ince çizgili vektör ikonlar

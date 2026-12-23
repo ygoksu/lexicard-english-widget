@@ -21,8 +21,17 @@ class VocabRepository(private val context: Context) {
 
     fun getAllWords(): List<VocabWord> {
         val builtIn = cachedBuiltInWords ?: loadBuiltInWords().also { cachedBuiltInWords = it }
+        val synced = loadSyncedWords()
         val custom = loadCustomWords()
-        return custom + builtIn
+
+        val seenWords = HashSet<String>(builtIn.size + synced.size + custom.size)
+        val combined = ArrayList<VocabWord>(builtIn.size + synced.size + custom.size)
+        for (item in custom + synced + builtIn) {
+            if (seenWords.add(item.word.lowercase())) {
+                combined.add(item)
+            }
+        }
+        return combined
     }
 
     private fun loadBuiltInWords(): List<VocabWord> {
@@ -43,6 +52,48 @@ class VocabRepository(private val context: Context) {
         } catch (e: Exception) {
             emptyList()
         }
+    }
+
+    fun loadSyncedWords(): List<VocabWord> {
+        val raw = prefs.getString(KEY_SYNCED_WORDS, null) ?: return emptyList()
+        return try {
+            parseWordsJson(raw, isCustomDefault = false)
+        } catch (e: Exception) {
+            emptyList()
+        }
+    }
+
+    /**
+     * Merges newly fetched weekly words into local storage without duplicating
+     * any existing built-in, custom, or previously synced word.
+     * Returns the number of brand-new words added.
+     */
+    @Synchronized
+    fun mergeSyncedWords(incoming: List<VocabWord>): Int {
+        val existingLower = getAllWords().mapTo(HashSet()) { it.word.lowercase() }
+        val freshToAdd = ArrayList<VocabWord>()
+
+        for (candidate in incoming) {
+            val key = candidate.word.trim().lowercase()
+            if (key.isNotEmpty() && existingLower.add(key)) {
+                freshToAdd.add(candidate)
+            }
+        }
+
+        val editor = prefs.edit()
+            .putLong(KEY_LAST_SYNC_EPOCH_MS, System.currentTimeMillis())
+
+        if (freshToAdd.isNotEmpty()) {
+            val updatedSynced = freshToAdd + loadSyncedWords()
+            editor.putString(KEY_SYNCED_WORDS, serializeWordsJson(updatedSynced))
+        }
+        editor.apply()
+        ensureValidCurrentWord()
+        return freshToAdd.size
+    }
+
+    fun getLastSyncEpochMs(): Long {
+        return prefs.getLong(KEY_LAST_SYNC_EPOCH_MS, 0L)
     }
 
     fun getStatusMap(words: List<VocabWord> = getAllWords()): Map<String, WordStatus> {
@@ -136,10 +187,6 @@ class VocabRepository(private val context: Context) {
         return picked
     }
 
-    /**
-     * Marks [wordId] as [newStatus] (LEARNING or KNOWN), updates daily streak & review counter,
-     * hides the flashcard translation, and advances to the next smart-selected word.
-     */
     fun markWordAndAdvance(wordId: String, newStatus: WordStatus): VocabWord? {
         val words = getAllWords()
         val prevReviews = getReviewCount(wordId)
@@ -198,9 +245,8 @@ class VocabRepository(private val context: Context) {
         )
 
         val updatedCustom = listOf(newWord) + loadCustomWords()
-        saveCustomWords(updatedCustom)
+        prefs.edit().putString(KEY_CUSTOM_WORDS, serializeWordsJson(updatedCustom)).apply()
 
-        // Show the newly added word right away on the widget if it matches the level filter
         if (getLevelFilter().matches(newWord.level)) {
             prefs.edit()
                 .putString(KEY_CURRENT_WORD_ID, newWord.id)
@@ -212,31 +258,12 @@ class VocabRepository(private val context: Context) {
 
     fun deleteCustomWord(wordId: String) {
         val remaining = loadCustomWords().filterNot { it.id == wordId }
-        saveCustomWords(remaining)
         prefs.edit()
+            .putString(KEY_CUSTOM_WORDS, serializeWordsJson(remaining))
             .remove(KEY_STATUS_PREFIX + wordId)
             .remove(KEY_REVIEWS_PREFIX + wordId)
             .apply()
         ensureValidCurrentWord()
-    }
-
-    private fun saveCustomWords(words: List<VocabWord>) {
-        val arr = JSONArray()
-        for (w in words) {
-            val obj = JSONObject().apply {
-                put("id", w.id)
-                put("word", w.word)
-                put("level", w.level)
-                put("pos", w.pos)
-                put("ipa", w.ipa)
-                put("meaningTr", w.meaningTr)
-                put("exampleEn", w.exampleEn)
-                put("highlight", w.highlight)
-                put("exampleTr", w.exampleTr)
-            }
-            arr.put(obj)
-        }
-        prefs.edit().putString(KEY_CUSTOM_WORDS, arr.toString()).apply()
     }
 
     fun resetLearningForCurrentFilter() {
@@ -254,10 +281,16 @@ class VocabRepository(private val context: Context) {
 
     fun resetAllProgress() {
         val customBackup = prefs.getString(KEY_CUSTOM_WORDS, null)
+        val syncedBackup = prefs.getString(KEY_SYNCED_WORDS, null)
+        val lastSyncBackup = prefs.getLong(KEY_LAST_SYNC_EPOCH_MS, 0L)
         prefs.edit().clear().apply()
-        if (customBackup != null) {
-            prefs.edit().putString(KEY_CUSTOM_WORDS, customBackup).apply()
-        }
+
+        val restoreEditor = prefs.edit()
+        if (customBackup != null) restoreEditor.putString(KEY_CUSTOM_WORDS, customBackup)
+        if (syncedBackup != null) restoreEditor.putString(KEY_SYNCED_WORDS, syncedBackup)
+        if (lastSyncBackup > 0L) restoreEditor.putLong(KEY_LAST_SYNC_EPOCH_MS, lastSyncBackup)
+        restoreEditor.apply()
+
         ensureValidCurrentWord()
     }
 
@@ -356,10 +389,31 @@ class VocabRepository(private val context: Context) {
         private const val KEY_IS_REVEALED = "is_revealed"
         private const val KEY_LEVEL_FILTER = "level_filter"
         private const val KEY_CUSTOM_WORDS = "custom_words_json"
+        private const val KEY_SYNCED_WORDS = "synced_weekly_words_json"
+        private const val KEY_LAST_SYNC_EPOCH_MS = "last_weekly_sync_epoch_ms"
         private const val KEY_LAST_STUDY_DATE = "last_study_date"
         private const val KEY_STREAK_DAYS = "streak_days"
         private const val KEY_TODAY_DATE = "today_date"
         private const val KEY_TODAY_COUNT = "today_studied_count"
+
+        fun serializeWordsJson(words: List<VocabWord>): String {
+            val arr = JSONArray()
+            for (w in words) {
+                val obj = JSONObject().apply {
+                    put("id", w.id)
+                    put("word", w.word)
+                    put("level", w.level)
+                    put("pos", w.pos)
+                    put("ipa", w.ipa)
+                    put("meaningTr", w.meaningTr)
+                    put("exampleEn", w.exampleEn)
+                    put("highlight", w.highlight)
+                    put("exampleTr", w.exampleTr)
+                }
+                arr.put(obj)
+            }
+            return arr.toString()
+        }
 
         fun parseWordsJson(jsonString: String, isCustomDefault: Boolean = false): List<VocabWord> {
             val array = JSONArray(jsonString)

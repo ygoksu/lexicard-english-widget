@@ -5,13 +5,14 @@
     android:layout_height="match_parent"
     android:background="@drawable/bg_widget_card"
     android:orientation="vertical"
-    android:paddingLeft="13dp"
-    android:paddingTop="10dp"
-    android:paddingRight="13dp"
-    android:paddingBottom="10dp">
+    android:paddingLeft="11dp"
+    android:paddingTop="8dp"
+    android:paddingRight="11dp"
+    android:paddingBottom="8dp">
 
-    <!-- Compact 2x4 Top Row: Level Pill + Word + IPA + Speaker + Open App -->
+    <!-- Row 1: Ultra-compact Sleek Top Row (Level + Word + IPA + Micro Filter & Icons) -->
     <LinearLayout
+        android:id="@+id/layout_widget_header"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
@@ -22,74 +23,74 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_badge_b2"
-            android:paddingLeft="7dp"
-            android:paddingTop="2dp"
-            android:paddingRight="7dp"
-            android:paddingBottom="2dp"
+            android:paddingLeft="5dp"
+            android:paddingTop="1dp"
+            android:paddingRight="5dp"
+            android:paddingBottom="1dp"
             android:text="B2"
             android:textColor="#6EE7B7"
-            android:textSize="10.5sp"
+            android:textSize="9.5sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/tv_widget_word"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="6dp"
             android:ellipsize="end"
             android:maxLines="1"
             android:text="Resilient"
             android:textColor="#F8FAFC"
-            android:textSize="18sp"
+            android:textSize="15.5sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/tv_widget_ipa"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="6dp"
+            android:layout_marginStart="5dp"
             android:layout_weight="1"
             android:ellipsize="end"
             android:maxLines="1"
             android:text="/rɪˈzɪliənt/"
             android:textColor="#94A3B8"
-            android:textSize="11.5sp" />
+            android:textSize="10.5sp" />
 
         <TextView
             android:id="@+id/tv_widget_filter"
             android:layout_width="wrap_content"
-            android:layout_height="26dp"
-            android:layout_marginEnd="5dp"
+            android:layout_height="20dp"
+            android:layout_marginEnd="4dp"
             android:background="@drawable/bg_widget_icon_btn"
             android:gravity="center"
-            android:paddingLeft="7dp"
-            android:paddingRight="7dp"
-            android:text="B2 + C1"
+            android:paddingLeft="6dp"
+            android:paddingRight="6dp"
+            android:text="B2+C1"
             android:textColor="#C7D2FE"
-            android:textSize="10sp"
+            android:textSize="9sp"
             android:textStyle="bold" />
 
         <ImageView
             android:id="@+id/btn_widget_speak"
-            android:layout_width="28dp"
-            android:layout_height="28dp"
-            android:layout_marginEnd="4dp"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_marginEnd="3dp"
             android:background="@drawable/bg_widget_icon_btn"
             android:contentDescription="Sesli Dinle"
-            android:padding="5dp"
+            android:padding="4dp"
             android:src="@drawable/ic_volume_up" />
 
         <ImageView
             android:id="@+id/btn_widget_open_app"
-            android:layout_width="28dp"
-            android:layout_height="28dp"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
             android:background="@drawable/bg_widget_icon_btn"
             android:contentDescription="Uygulamayı Aç"
-            android:padding="6dp"
+            android:padding="4dp"
             android:src="@drawable/ic_open_app" />
     </LinearLayout>
 
-    <!-- Hidden placeholders so shared helper finds optional views safely if needed -->
+    <!-- Hidden placeholders for compact variant -->
     <TextView
         android:id="@+id/tv_widget_pos"
         android:layout_width="0dp"
@@ -102,89 +103,96 @@
         android:layout_height="0dp"
         android:visibility="gone" />
 
-    <!-- Compact Middle Flashcard Flip Body (2-sided flip so 2x4 never overflows vertically) -->
+    <!-- Row 2: Flexible Center Area (0dp weight=1 -> NEVER pushes Row 3 or Row 4 off-screen!) -->
     <LinearLayout
         android:id="@+id/layout_widget_card_body"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="5dp"
-        android:layout_marginBottom="6dp"
+        android:layout_marginTop="3dp"
+        android:layout_marginBottom="3dp"
         android:layout_weight="1"
         android:gravity="center_vertical"
         android:orientation="vertical">
 
-        <!-- Front Side: Example Sentence + Minimal SF Eye Hint -->
         <TextView
             android:id="@+id/tv_widget_example"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ellipsize="end"
-            android:lineSpacingExtra="1.5dp"
+            android:lineSpacingExtra="1dp"
             android:maxLines="2"
             android:text="“Children are often far more resilient than adults expect during difficult times.”"
             android:textColor="#E2E8F0"
-            android:textSize="12.5sp" />
-
-        <!-- Reveal / Flip Area -->
-        <LinearLayout
-            android:id="@+id/layout_widget_reveal_box"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="3dp"
-            android:orientation="vertical">
-
-            <LinearLayout
-                android:id="@+id/layout_widget_reveal_prompt"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="13dp"
-                    android:layout_height="13dp"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_sf_eye" />
-
-                <TextView
-                    android:id="@+id/tv_widget_reveal_prompt"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
-                    android:ellipsize="end"
-                    android:maxLines="1"
-                    android:text="Türkçe anlamı görmek için dokun"
-                    android:textColor="#A5B4FC"
-                    android:textSize="11sp" />
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/tv_widget_meaning_tr"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:text=""
-                android:textColor="#7DD3FC"
-                android:textSize="13.5sp"
-                android:textStyle="bold"
-                android:visibility="gone" />
-
-            <TextView
-                android:id="@+id/tv_widget_example_tr"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:ellipsize="end"
-                android:maxLines="2"
-                android:text=""
-                android:textColor="#CBD5E1"
-                android:textSize="11.5sp"
-                android:visibility="gone" />
-        </LinearLayout>
+            android:textSize="12sp" />
     </LinearLayout>
 
-    <!-- Compact Bottom Action Row with SF Symbols Vector Icons -->
+    <!-- Row 3: GUARANTEED VISIBLE Prominent 'Türkçe Anlamı Göster' Button / Reveal Panel -->
+    <LinearLayout
+        android:id="@+id/layout_widget_reveal_box"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="5dp"
+        android:background="@drawable/bg_widget_reveal_hidden"
+        android:gravity="center"
+        android:minHeight="28dp"
+        android:orientation="vertical"
+        android:paddingLeft="9dp"
+        android:paddingTop="4dp"
+        android:paddingRight="9dp"
+        android:paddingBottom="4dp">
+
+        <LinearLayout
+            android:id="@+id/layout_widget_reveal_prompt"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_sf_eye" />
+
+            <TextView
+                android:id="@+id/tv_widget_reveal_prompt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Türkçe Anlamı Göster"
+                android:textColor="#C7D2FE"
+                android:textSize="11.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_widget_meaning_tr"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:text=""
+            android:textColor="#7DD3FC"
+            android:textSize="12.5sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tv_widget_example_tr"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text=""
+            android:textColor="#CBD5E1"
+            android:textSize="10.5sp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- Row 4: Slim, Sleek iOS-Proportioned Bottom Action Buttons (25dp height) -->
     <LinearLayout
         android:id="@+id/layout_widget_actions"
         android:layout_width="match_parent"
@@ -194,19 +202,19 @@
         <LinearLayout
             android:id="@+id/btn_widget_learning"
             android:layout_width="0dp"
-            android:layout_height="33dp"
-            android:layout_marginEnd="5dp"
+            android:layout_height="25dp"
+            android:layout_marginEnd="4dp"
             android:layout_weight="1"
             android:background="@drawable/bg_btn_learning"
             android:gravity="center"
             android:orientation="horizontal"
-            android:paddingLeft="8dp"
-            android:paddingRight="8dp">
+            android:paddingLeft="6dp"
+            android:paddingRight="6dp">
 
             <ImageView
                 android:id="@+id/iv_btn_learning_icon"
-                android:layout_width="15dp"
-                android:layout_height="15dp"
+                android:layout_width="12dp"
+                android:layout_height="12dp"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_sf_learning" />
 
@@ -214,31 +222,31 @@
                 android:id="@+id/tv_btn_learning_label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="6dp"
+                android:layout_marginStart="5dp"
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:text="Öğreniyorum"
                 android:textColor="#FDE68A"
-                android:textSize="12sp"
+                android:textSize="10.5sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
         <LinearLayout
             android:id="@+id/btn_widget_known"
             android:layout_width="0dp"
-            android:layout_height="33dp"
-            android:layout_marginStart="5dp"
+            android:layout_height="25dp"
+            android:layout_marginStart="4dp"
             android:layout_weight="1"
             android:background="@drawable/bg_btn_known"
             android:gravity="center"
             android:orientation="horizontal"
-            android:paddingLeft="8dp"
-            android:paddingRight="8dp">
+            android:paddingLeft="6dp"
+            android:paddingRight="6dp">
 
             <ImageView
                 android:id="@+id/iv_btn_known_icon"
-                android:layout_width="15dp"
-                android:layout_height="15dp"
+                android:layout_width="12dp"
+                android:layout_height="12dp"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_sf_known" />
 
@@ -246,12 +254,12 @@
                 android:id="@+id/tv_btn_known_label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="6dp"
+                android:layout_marginStart="5dp"
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:text="Biliyorum"
                 android:textColor="#A7F3D0"
-                android:textSize="12sp"
+                android:textSize="10.5sp"
                 android:textStyle="bold" />
         </LinearLayout>
     </LinearLayout>

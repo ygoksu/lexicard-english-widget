@@ -26,11 +26,11 @@ class VocabEngineTest {
     }
 
     @Test
-    fun `dataset has 80 B2 and C1 words with valid highlighted sentences`() {
+    fun `dataset has 200 B2 and C1 words with valid highlighted sentences`() {
         val words = VocabRepository.parseWordsJson(loadDatasetFromAssets())
-        assertEquals(80, words.size)
-        assertEquals(40, words.count { it.level == "B2" })
-        assertEquals(40, words.count { it.level == "C1" })
+        assertEquals(200, words.size)
+        assertEquals(100, words.count { it.level == "B2" })
+        assertEquals(100, words.count { it.level == "C1" })
 
         for (w in words) {
             assertTrue("Missing Turkish meaning for ${w.word}", w.meaningTr.isNotBlank())

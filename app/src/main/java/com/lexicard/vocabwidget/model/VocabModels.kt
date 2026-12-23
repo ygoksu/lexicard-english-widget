@@ -6,10 +6,10 @@ enum class WordStatus {
     KNOWN
 }
 
-enum class LevelFilter(val labelTr: String) {
-    ALL("B2 + C1"),
-    B2("Sadece B2"),
-    C1("Sadece C1");
+enum class LevelFilter(val labelTr: String, val shortLabel: String) {
+    ALL("B2 + C1", "B2+C1"),
+    B2("Sadece B2", "B2"),
+    C1("Sadece C1", "C1");
 
     fun matches(wordLevel: String): Boolean {
         return when (this) {

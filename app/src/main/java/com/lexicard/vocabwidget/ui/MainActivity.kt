@@ -41,6 +41,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvLevelBreakdown: TextView
     private lateinit var tvListHeader: TextView
     private lateinit var tvEmptyState: TextView
+    private lateinit var tvWeeklySyncStatus: TextView
+    private lateinit var btnSyncWeekly: TextView
 
     private lateinit var chipLevelAll: TextView
     private lateinit var chipLevelB2: TextView
@@ -56,10 +58,16 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         repo = VocabRepository(this)
+        com.lexicard.vocabwidget.sync.WeeklyWordSyncManager.scheduleWeeklyBackgroundSync(this)
+
         bindViews()
         setupRecyclerView()
         setupInteractions()
         refreshDashboardAndList()
+
+        if (com.lexicard.vocabwidget.sync.WeeklyWordSyncManager.isSyncDue(this)) {
+            triggerWeeklySync(showToastWhenUpToDate = false)
+        }
     }
 
     override fun onResume() {
@@ -77,6 +85,8 @@ class MainActivity : AppCompatActivity() {
         tvLevelBreakdown = findViewById(R.id.tv_level_breakdown)
         tvListHeader = findViewById(R.id.tv_list_header)
         tvEmptyState = findViewById(R.id.tv_empty_state)
+        tvWeeklySyncStatus = findViewById(R.id.tv_weekly_sync_status)
+        btnSyncWeekly = findViewById(R.id.btn_sync_weekly)
 
         chipLevelAll = findViewById(R.id.chip_level_all)
         chipLevelB2 = findViewById(R.id.chip_level_b2)
@@ -126,10 +136,14 @@ class MainActivity : AppCompatActivity() {
             showAddCustomWordDialog()
         }
 
+        btnSyncWeekly.setOnClickListener {
+            triggerWeeklySync(showToastWhenUpToDate = true)
+        }
+
         findViewById<TextView>(R.id.btn_reset_progress).setOnClickListener {
             AlertDialog.Builder(this)
                 .setTitle("İlerlemeyi Sıfırla")
-                .setMessage("Tüm kelimelerin öğrenme durumunu ve seriyi sıfırlamak istiyor musun? (Eklediğin özel kelimeler korunur.)")
+                .setMessage("Tüm kelimelerin öğrenme durumunu ve seriyi sıfırlamak istiyor musun? (Haftalık çekilen ve özel eklenen kelimeler korunur.)")
                 .setPositiveButton("Sıfırla") { _, _ ->
                     repo.resetAllProgress()
                     VocabWidgetProvider.updateAllWidgets(this)
@@ -159,6 +173,46 @@ class MainActivity : AppCompatActivity() {
         })
     }
 
+    private fun triggerWeeklySync(showToastWhenUpToDate: Boolean) {
+        btnSyncWeekly.isEnabled = false
+        btnSyncWeekly.text = "Çekiliyor..."
+        val appCtx = applicationContext
+        Thread {
+            val outcome = kotlinx.coroutines.runBlocking {
+                com.lexicard.vocabwidget.sync.WeeklyWordSyncManager.syncNow(appCtx)
+            }
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                btnSyncWeekly.isEnabled = true
+                btnSyncWeekly.text = "Şimdi Çek"
+                refreshDashboardAndList()
+                when {
+                    outcome.addedCount > 0 -> {
+                        Toast.makeText(
+                            this,
+                            "+${outcome.addedCount} yeni haftalık kelime eklendi (Toplam: ${outcome.totalWords})",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+                    !outcome.success && showToastWhenUpToDate -> {
+                        Toast.makeText(
+                            this,
+                            "Bağlantı kurulamadı, lütfen internetini kontrol et.",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                    showToastWhenUpToDate -> {
+                        Toast.makeText(
+                            this,
+                            "Kelime havuzun güncel (${outcome.totalWords} kelime)",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
+            }
+        }.start()
+    }
+
     private fun updateLevelFilter(filter: LevelFilter) {
         repo.setLevelFilter(filter)
         VocabWidgetProvider.updateAllWidgets(this)
@@ -173,9 +227,16 @@ class MainActivity : AppCompatActivity() {
     private fun refreshDashboardAndList() {
         val stats = repo.getStats()
         val filter = repo.getLevelFilter()
+        val syncedCount = repo.loadSyncedWords().size
+
+        tvWeeklySyncStatus.text = if (syncedCount > 0) {
+            "Haftada 1 otomatik güncellenir · +$syncedCount haftalık kelime eklendi"
+        } else {
+            "Haftada 1 otomatik güncellenir · Collins & Günün Kelimeleri"
+        }
 
         tvStreakSummary.text =
-            "🔥 ${stats.streakDays} Günlük Seri · Bugün ${stats.todayStudiedCount} kelime"
+            "${stats.streakDays} Günlük Seri · Bugün ${stats.todayStudiedCount} kelime"
         val pct = if (stats.totalWords > 0) (stats.knownCount * 100) / stats.totalWords else 0
         tvMasteryPercent.text = "%$pct Tamamlandı"
         progressMastery.progress = pct

@@ -30,6 +30,7 @@ class VocabWidgetProvider : AppWidgetProvider() {
         appWidgetManager: AppWidgetManager,
         appWidgetIds: IntArray
     ) {
+        com.lexicard.vocabwidget.sync.WeeklyWordSyncManager.scheduleWeeklyBackgroundSync(context)
         for (appWidgetId in appWidgetIds) {
             updateWidgetInstance(context, appWidgetManager, appWidgetId)
         }
@@ -126,7 +127,10 @@ class VocabWidgetProvider : AppWidgetProvider() {
             val wordStatus = currentWord?.let { repo.getWordStatus(it.id) } ?: WordStatus.NEW
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                // Android 12+ true responsive SizeF mapping: morphs seamlessly while resizing
+                // Breakpoints tuned for real modern phone grids:
+                // 2 rows (2x4) is typically 110dp..245dp tall -> uses compactWide/compactNarrow
+                // 3 rows (3x4) is typically >= 255dp tall -> uses medium
+                // 4+ rows (4x4) is typically >= 345dp tall -> uses expanded
                 val compactNarrow = buildVariantViews(
                     context = context,
                     layoutResId = R.layout.widget_vocab_compact,
@@ -173,14 +177,13 @@ class VocabWidgetProvider : AppWidgetProvider() {
                 )
 
                 val sizeMap = mapOf(
-                    SizeF(130f, 80f) to compactNarrow,
-                    SizeF(230f, 80f) to compactWide,
-                    SizeF(220f, 215f) to medium,
-                    SizeF(240f, 310f) to expanded
+                    SizeF(120f, 70f) to compactNarrow,
+                    SizeF(220f, 70f) to compactWide,
+                    SizeF(220f, 255f) to medium,
+                    SizeF(240f, 345f) to expanded
                 )
                 appWidgetManager.updateAppWidget(appWidgetId, RemoteViews(sizeMap))
             } else {
-                // Android 8 - 11 responsive fallback via AppWidgetOptions dimensions
                 val options = optionsOverride ?: appWidgetManager.getAppWidgetOptions(appWidgetId)
                 val portraitWidth = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250)
                 val portraitHeight = options.getInt(
@@ -189,16 +192,16 @@ class VocabWidgetProvider : AppWidgetProvider() {
                 )
 
                 val views = when {
-                    portraitHeight >= 310 -> buildVariantViews(
+                    portraitHeight >= 345 -> buildVariantViews(
                         context, R.layout.widget_vocab_expanded, false, true,
                         filter, stats, currentWord, wordStatus, isRevealed
                     )
-                    portraitHeight >= 215 -> buildVariantViews(
+                    portraitHeight >= 255 -> buildVariantViews(
                         context, R.layout.widget_vocab_card, false, portraitWidth >= 220,
                         filter, stats, currentWord, wordStatus, isRevealed
                     )
                     else -> buildVariantViews(
-                        context, R.layout.widget_vocab_compact, true, portraitWidth >= 230,
+                        context, R.layout.widget_vocab_compact, true, portraitWidth >= 220,
                         filter, stats, currentWord, wordStatus, isRevealed
                     )
                 }
@@ -219,12 +222,12 @@ class VocabWidgetProvider : AppWidgetProvider() {
         ): RemoteViews {
             val views = RemoteViews(context.packageName, layoutResId)
 
-            // Header filter pill & open app icon
+            // Compact filter pill & open app button
             views.setViewVisibility(
                 R.id.tv_widget_filter,
                 if (showFilterPill) View.VISIBLE else View.GONE
             )
-            views.setTextViewText(R.id.tv_widget_filter, filter.labelTr)
+            views.setTextViewText(R.id.tv_widget_filter, filter.shortLabel)
             views.setOnClickPendingIntent(
                 R.id.tv_widget_filter,
                 buildBroadcastPendingIntent(context, ACTION_CYCLE_LEVEL, 104)
@@ -235,7 +238,7 @@ class VocabWidgetProvider : AppWidgetProvider() {
             )
 
             if (!isCompact) {
-                val streakPart = if (stats.streakDays > 0) "${stats.streakDays}g seri · " else ""
+                val streakPart = if (stats.streakDays > 0) "${stats.streakDays}g · " else ""
                 views.setTextViewText(
                     R.id.tv_widget_progress,
                     "${streakPart}${stats.knownCount}/${stats.totalWords}"
@@ -243,7 +246,6 @@ class VocabWidgetProvider : AppWidgetProvider() {
             }
 
             if (currentWord == null) {
-                // Completed celebration state (clean SF Symbols icons, zero emojis)
                 views.setTextViewText(R.id.tv_widget_level, "TAMAM")
                 views.setInt(R.id.tv_widget_level, "setBackgroundResource", R.drawable.bg_badge_b2)
                 views.setTextColor(R.id.tv_widget_level, Color.parseColor("#6EE7B7"))
@@ -261,22 +263,17 @@ class VocabWidgetProvider : AppWidgetProvider() {
                     "${filter.labelTr} seviyesindeki tüm kelimeleri tamamladın."
                 )
 
-                if (!isCompact) {
-                    views.setInt(
-                        R.id.layout_widget_reveal_box,
-                        "setBackgroundResource",
-                        R.drawable.bg_widget_reveal_shown
-                    )
-                    views.setViewVisibility(R.id.layout_widget_reveal_prompt, View.GONE)
-                    views.setViewVisibility(R.id.tv_widget_meaning_tr, View.VISIBLE)
-                    views.setTextViewText(
-                        R.id.tv_widget_meaning_tr,
-                        "Tekrar çalışabilir veya yeni kelime ekleyebilirsin."
-                    )
-                } else {
-                    views.setViewVisibility(R.id.layout_widget_reveal_prompt, View.GONE)
-                    views.setViewVisibility(R.id.tv_widget_meaning_tr, View.GONE)
-                }
+                views.setInt(
+                    R.id.layout_widget_reveal_box,
+                    "setBackgroundResource",
+                    R.drawable.bg_widget_reveal_shown
+                )
+                views.setViewVisibility(R.id.layout_widget_reveal_prompt, View.GONE)
+                views.setViewVisibility(R.id.tv_widget_meaning_tr, View.VISIBLE)
+                views.setTextViewText(
+                    R.id.tv_widget_meaning_tr,
+                    "Yeni haftalık kelimeleri çekebilir veya tekrar çalışabilirsin."
+                )
                 views.setViewVisibility(R.id.tv_widget_example_tr, View.GONE)
 
                 views.setImageViewResource(R.id.iv_btn_learning_icon, R.drawable.ic_sf_learning)
@@ -287,7 +284,7 @@ class VocabWidgetProvider : AppWidgetProvider() {
                 )
 
                 views.setImageViewResource(R.id.iv_btn_known_icon, R.drawable.ic_sf_plus)
-                views.setTextViewText(R.id.tv_btn_known_label, "Kelime Ekle")
+                views.setTextViewText(R.id.tv_btn_known_label, "Kelime Çek")
                 views.setOnClickPendingIntent(
                     R.id.btn_widget_known,
                     buildOpenAppPendingIntent(context, 107)
@@ -338,63 +335,46 @@ class VocabWidgetProvider : AppWidgetProvider() {
                 HtmlCompat.FROM_HTML_MODE_LEGACY
             )
             views.setTextViewText(R.id.tv_widget_example, styledExample)
+            views.setViewVisibility(R.id.tv_widget_example, View.VISIBLE)
 
-            if (isCompact) {
-                // 2x4 Compact Mode: clean 2-sided flashcard flip so 2 grid rows never overflow
-                if (isRevealed) {
-                    views.setViewVisibility(R.id.tv_widget_example, View.GONE)
-                    views.setViewVisibility(R.id.layout_widget_reveal_prompt, View.GONE)
-                    views.setViewVisibility(R.id.tv_widget_meaning_tr, View.VISIBLE)
-                    views.setTextViewText(R.id.tv_widget_meaning_tr, currentWord.meaningTr)
+            // Prominent Reveal Box (always visible outside 0dp/weight=1 container)
+            if (isRevealed) {
+                views.setInt(
+                    R.id.layout_widget_reveal_box,
+                    "setBackgroundResource",
+                    R.drawable.bg_widget_reveal_shown
+                )
+                views.setViewVisibility(R.id.layout_widget_reveal_prompt, View.GONE)
+                views.setViewVisibility(R.id.tv_widget_meaning_tr, View.VISIBLE)
+                views.setTextViewText(R.id.tv_widget_meaning_tr, currentWord.meaningTr)
 
-                    if (currentWord.exampleTr.isNotBlank()) {
-                        views.setViewVisibility(R.id.tv_widget_example_tr, View.VISIBLE)
-                        views.setTextViewText(R.id.tv_widget_example_tr, currentWord.exampleTr)
-                    } else {
-                        views.setViewVisibility(R.id.tv_widget_example_tr, View.GONE)
-                    }
+                if (currentWord.exampleTr.isNotBlank()) {
+                    views.setViewVisibility(R.id.tv_widget_example_tr, View.VISIBLE)
+                    views.setTextViewText(R.id.tv_widget_example_tr, currentWord.exampleTr)
                 } else {
-                    views.setViewVisibility(R.id.tv_widget_example, View.VISIBLE)
-                    views.setViewVisibility(R.id.layout_widget_reveal_prompt, View.VISIBLE)
-                    views.setViewVisibility(R.id.tv_widget_meaning_tr, View.GONE)
                     views.setViewVisibility(R.id.tv_widget_example_tr, View.GONE)
                 }
             } else {
-                // 3x4 Medium & 4x4+ Expanded Mode: show sentence box + reveal panel below
-                views.setViewVisibility(R.id.tv_widget_example, View.VISIBLE)
-                if (isRevealed) {
-                    views.setInt(
-                        R.id.layout_widget_reveal_box,
-                        "setBackgroundResource",
-                        R.drawable.bg_widget_reveal_shown
-                    )
-                    views.setViewVisibility(R.id.layout_widget_reveal_prompt, View.GONE)
-                    views.setViewVisibility(R.id.tv_widget_meaning_tr, View.VISIBLE)
-                    views.setTextViewText(R.id.tv_widget_meaning_tr, currentWord.meaningTr)
-
-                    if (currentWord.exampleTr.isNotBlank()) {
-                        views.setViewVisibility(R.id.tv_widget_example_tr, View.VISIBLE)
-                        views.setTextViewText(R.id.tv_widget_example_tr, currentWord.exampleTr)
-                    } else {
-                        views.setViewVisibility(R.id.tv_widget_example_tr, View.GONE)
-                    }
-                } else {
-                    views.setInt(
-                        R.id.layout_widget_reveal_box,
-                        "setBackgroundResource",
-                        R.drawable.bg_widget_reveal_hidden
-                    )
-                    views.setViewVisibility(R.id.layout_widget_reveal_prompt, View.VISIBLE)
-                    views.setViewVisibility(R.id.tv_widget_meaning_tr, View.GONE)
-                    views.setViewVisibility(R.id.tv_widget_example_tr, View.GONE)
-                }
+                views.setInt(
+                    R.id.layout_widget_reveal_box,
+                    "setBackgroundResource",
+                    R.drawable.bg_widget_reveal_hidden
+                )
+                views.setViewVisibility(R.id.layout_widget_reveal_prompt, View.VISIBLE)
+                views.setViewVisibility(R.id.tv_widget_meaning_tr, View.GONE)
+                views.setViewVisibility(R.id.tv_widget_example_tr, View.GONE)
             }
 
-            // Flip card PendingIntent attached to body, sentence, and reveal box
+            // Attach flip PendingIntent to EVERY flashcard view so tapping anywhere works reliably
             val flipIntent = buildBroadcastPendingIntent(context, ACTION_TOGGLE_REVEAL, 101)
+            views.setOnClickPendingIntent(R.id.tv_widget_word, flipIntent)
+            views.setOnClickPendingIntent(R.id.tv_widget_ipa, flipIntent)
             views.setOnClickPendingIntent(R.id.layout_widget_card_body, flipIntent)
             views.setOnClickPendingIntent(R.id.tv_widget_example, flipIntent)
             views.setOnClickPendingIntent(R.id.layout_widget_reveal_box, flipIntent)
+            views.setOnClickPendingIntent(R.id.layout_widget_reveal_prompt, flipIntent)
+            views.setOnClickPendingIntent(R.id.tv_widget_meaning_tr, flipIntent)
+            views.setOnClickPendingIntent(R.id.tv_widget_example_tr, flipIntent)
 
             // TTS Speaker button
             views.setOnClickPendingIntent(
@@ -402,7 +382,7 @@ class VocabWidgetProvider : AppWidgetProvider() {
                 buildBroadcastPendingIntent(context, ACTION_SPEAK, 108)
             )
 
-            // Bottom buttons with SF Symbols icons
+            // Slim proportional bottom buttons with SF Symbols icons
             views.setImageViewResource(R.id.iv_btn_learning_icon, R.drawable.ic_sf_learning)
             views.setTextViewText(R.id.tv_btn_learning_label, "Öğreniyorum")
             views.setOnClickPendingIntent(

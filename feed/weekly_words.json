@@ -1,0 +1,82 @@
+{
+  "updatedAt": "2026-12-23T10:26:01Z",
+  "words": [
+    {
+      "id": "wk_20261223_01_possum",
+      "word": "Possum",
+      "level": "B2",
+      "pos": "İsim (n.)",
+      "ipa": "/ˈpɒsəm/",
+      "meaningTr": "keseli sıçan — Bir opossum, Amerika kıtasının Didelphidae familyasından bir keseli hayvan.",
+      "exampleEn": "Understanding the concept of possum helps advanced readers grasp subtle texts.",
+      "highlight": "possum",
+      "exampleTr": "Keseli sıçan kavramını anlamak, ileri düzey okuyucuların incelikli metinleri kavramasına yardımcı olur."
+    },
+    {
+      "id": "wk_20261223_02_harbinger",
+      "word": "Harbinger",
+      "level": "C1",
+      "pos": "İsim (n.)",
+      "ipa": "/ˈhɑːbɪndʒə/",
+      "meaningTr": "Habercisi — Birinin veya bir şeyin geleceğini haber veren veya önceden haber veren kişi veya şey.",
+      "exampleEn": "Understanding the concept of harbinger helps advanced readers grasp subtle texts.",
+      "highlight": "harbinger",
+      "exampleTr": "Haberci kavramını anlamak, ileri düzey okuyucuların incelikli metinleri kavramasına yardımcı olur."
+    },
+    {
+      "id": "wk_20261223_03_propitiate",
+      "word": "Propitiate",
+      "level": "C1",
+      "pos": "Fiil (v.)",
+      "ipa": "/ˌpɹəˈpɪʃieɪt/",
+      "meaningTr": "Birisiyle, özellikle de bir tanrı veya ruhla uzlaşmak, yatıştırmak veya barışmak.",
+      "exampleEn": "Experienced leaders know how to propitiate complex challenges calmly.",
+      "highlight": "propitiate",
+      "exampleTr": "Deneyimli liderler karmaşık zorlukları sakince nasıl çözeceklerini bilirler."
+    },
+    {
+      "id": "wk_20261223_04_repartee",
+      "word": "Repartee",
+      "level": "C1",
+      "pos": "İsim (n.)",
+      "ipa": "/ˌɹɛpɑːˈtiː/",
+      "meaningTr": "Hazırcevap — Hızlı, esprili bir cevap, özellikle de eğlenceli.",
+      "exampleEn": "Understanding the concept of repartee helps advanced readers grasp subtle texts.",
+      "highlight": "repartee",
+      "exampleTr": "Hazır cevap kavramını anlamak ileri düzey okuyucuların incelikli metinleri kavramasına yardımcı olur."
+    },
+    {
+      "id": "wk_20261223_05_contiguous",
+      "word": "Contiguous",
+      "level": "C1",
+      "pos": "Sıfat (adj.)",
+      "ipa": "/kənˈtɪɡjuəs/",
+      "meaningTr": "Bitişik — Ara vermeden bağlanılıyor.",
+      "exampleEn": "the forty-eight contiguous states",
+      "highlight": "contiguous",
+      "exampleTr": "kırk sekiz bitişik eyalet"
+    },
+    {
+      "id": "wk_20261223_06_telegenic",
+      "word": "Telegenic",
+      "level": "C1",
+      "pos": "Sıfat (adj.)",
+      "ipa": "",
+      "meaningTr": "Telejenik — Televizyon izleyicileri için çekici olacağı düşünülen bir görünüme sahip olmak ve nitelikleri serg",
+      "exampleEn": "The young politician was very telegenic.",
+      "highlight": "telegenic",
+      "exampleTr": "Genç politikacı çok telejenikti."
+    },
+    {
+      "id": "wk_20261223_07_frisson",
+      "word": "Frisson",
+      "level": "B2",
+      "pos": "İsim (n.)",
+      "ipa": "/ˈfɹiː.sɔ̃ː/",
+      "meaningTr": "Ani bir heyecan dalgası.",
+      "exampleEn": "I felt a frisson just as they were about to announce the winner in my category.",
+      "highlight": "frisson",
+      "exampleTr": "Tam benim kategorimin kazananını duyurmak üzereyken bir ürperti hissettim."
+    }
+  ]
+}
